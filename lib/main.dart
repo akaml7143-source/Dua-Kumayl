@@ -48,26 +48,9 @@ class _DuaKumaylScreenState extends State<DuaKumaylScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return const Scaffold(
-      backgroundColor: Color(0xFF030305),
-      body: SafeArea(
-        top: false,
-        bottom: false,
-        child: _DuaKumaylWebView(),
-      ),
+    return Scaffold(
+      backgroundColor: const Color(0xFF030305),
+      body: WebViewWidget(controller: _controller),
     );
-  }
-}
-
-class _DuaKumaylWebView extends StatelessWidget {
-  const _DuaKumaylWebView();
-
-  @override
-  Widget build(BuildContext context) {
-    final state = context.findAncestorStateOfType<_DuaKumaylScreenState>();
-    if (state == null) {
-      return const ColoredBox(color: Color(0xFF030305));
-    }
-    return WebViewWidget(controller: state._controller);
   }
 }
