@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#050507">
+<title>دُعَاءُ كُمَيْل</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Reem+Kufi:wght@500;600;700&family=Aref+Ruqaa:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#050507;--bg-elevated:#0c0d11;--surface:#11131a;--surface-hover:#171a24;--border:rgba(255,255,255,.08);--text:#f3f1ec;--text-muted:#a3a6b3;--accent:#d4af37;--accent-soft:rgba(212,175,55,.14);--accent-border:rgba(212,175,55,.35);--highlight-bg:rgba(212,175,55,.16);--highlight-border:#d4af37;--font-reading:'Noto Naskh Arabic',serif;--font-size:22px;--line-height:2.15;--shadow:0 18px 40px rgba(0,0,0,.55)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;min-height:100vh;background:#030305;color:var(--text);font-family:'Noto Naskh Arabic',sans-serif;direction:rtl}
+.app-shell{min-height:100vh;display:flex;justify-content:center;background:radial-gradient(circle at 80% 0%,rgba(212,175,55,.07),transparent 42%),radial-gradient(circle at 15% 100%,rgba(255,255,255,.03),transparent 45%),#040406}
+.device-frame{width:100%;max-width:480px;min-height:100vh;background:var(--bg);position:relative;display:flex;flex-direction:column;overflow-x:hidden;box-shadow:0 0 70px rgba(0,0,0,.85);border-left:1px solid rgba(255,255,255,.04);border-right:1px solid rgba(255,255,255,.04)}
+.top-header{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:16px 18px;background:var(--bg);background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--border)}
+.header-right{display:flex;align-items:center;gap:10px;min-width:0}
+.app-title{margin:0;font-size:21px;font-weight:700;color:var(--text);letter-spacing:.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.page-sub-title{margin:0;font-size:16.5px;font-weight:700;color:var(--text);line-height:1.45}
+.icon-btn{width:40px;height:40px;border-radius:12px;border:1px solid var(--border);background:var(--surface);color:var(--text);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;transition:transform .14s ease,background .18s ease,border-color .18s ease;font-family:inherit}
+.icon-btn:hover{background:var(--surface-hover);border-color:var(--accent-border)}.icon-btn:active{transform:scale(.95)}
+.hamburger-lines{display:flex;flex-direction:column;gap:4.5px;width:17px}.hamburger-lines span{display:block;height:2px;width:100%;border-radius:2px;background:var(--text)}
+.screen{display:none;flex:1;flex-direction:column;animation:fadeIn .22s ease}.screen.active{display:flex}
+@keyframes fadeIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+.home-content{flex:1;display:flex;flex-direction:column;justify-content:center;padding:24px 18px 34px;gap:14px}
+.home-card{width:100%;min-height:76px;padding:18px 20px;border-radius:18px;background:var(--surface);border:1px solid var(--border);color:var(--text);font-family:var(--font-reading);font-size:20px;font-weight:700;text-align:right;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;transition:transform .15s ease,background .2s ease,border-color .2s ease,box-shadow .2s ease;box-shadow:0 6px 20px rgba(0,0,0,.22)}
+.home-card:hover{background:var(--surface-hover);border-color:var(--accent-border);transform:translateY(-1px)}.home-card:active{transform:scale(.985)}
+.home-card-dot{width:9px;height:9px;border-radius:50%;background:var(--accent);flex-shrink:0;opacity:.85}
+.scroll-area{flex:1;overflow-y:auto;padding:20px 18px 116px;scroll-behavior:smooth}.scroll-area.no-bottom-bar{padding-bottom:44px}
+.segment-list{display:flex;flex-direction:column;gap:12px}
+.segment-item{position:relative;padding:14px 16px;border-radius:14px;background:transparent;border:1px solid transparent;font-family:var(--font-reading);font-size:var(--font-size);line-height:var(--line-height);color:var(--text);cursor:pointer;user-select:text;transition:background .2s ease,border-color .2s ease}
+.segment-item:hover{background:color-mix(in srgb,var(--surface) 65%,transparent);border-color:var(--border)}
+.segment-item.active-segment{background:var(--highlight-bg);border-color:var(--highlight-border);box-shadow:0 4px 18px rgba(0,0,0,.2)}
+.segment-item.selected-for-action,.sharh-block.selected-for-action,.bio-section.selected-for-action{background:var(--accent-soft);border-color:var(--accent)}
+.segment-heading{display:block;font-size:calc(var(--font-size)*.78);font-weight:700;color:var(--accent);margin-bottom:6px;line-height:1.5}
+.sharh-block,.bio-section{padding:16px;border-radius:16px;background:var(--surface);border:1px solid var(--border);margin-bottom:14px;cursor:pointer;transition:border-color .2s ease}
+.sharh-block:hover,.bio-section:hover,.sharh-block.selected-for-action,.bio-section.selected-for-action{border-color:var(--accent)}
+.sharh-duaa-ref{font-family:var(--font-reading);font-size:calc(var(--font-size)*.86);font-weight:700;color:var(--accent);line-height:1.75;padding-bottom:10px;margin-bottom:10px;border-bottom:1px dashed var(--border)}
+.sharh-body,.bio-text{font-family:var(--font-reading);font-size:calc(var(--font-size)*.9);line-height:var(--line-height);color:var(--text)}
+.bio-title{margin:0 0 8px;font-family:var(--font-reading);font-size:calc(var(--font-size)*.88);font-weight:700;color:var(--accent);line-height:1.5}
+.bio-text{margin:0}
+.bottom-dock{position:sticky;bottom:0;z-index:18;padding:10px 16px 14px;background:linear-gradient(to top,var(--bg) 72%,transparent)}
+.listen-btn{width:100%;height:48px;border-radius:14px;border:1px solid var(--accent-border);background:var(--surface);color:var(--text);font-family:'Noto Naskh Arabic',sans-serif;font-size:16px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:var(--shadow);transition:transform .14s ease,background .18s ease}
+.listen-btn:hover{background:var(--surface-hover)}.listen-btn:active{transform:scale(.98)}
+.mini-player{display:none;align-items:center;gap:10px;padding:10px 12px;border-radius:16px;background:var(--surface);border:1px solid var(--accent-border);box-shadow:var(--shadow)}.mini-player.visible{display:flex}
+.mini-play-btn{width:36px;height:36px;border-radius:10px;border:none;background:var(--accent);color:#111;font-weight:700;font-size:14px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0}
+.mini-center{flex:1;min-width:0;display:flex;flex-direction:column;gap:5px}.mini-qari-row{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12.5px;color:var(--text-muted)}
+.mini-qari-name{color:var(--text);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mini-time{font-size:11px;color:var(--text-muted);direction:ltr;flex-shrink:0}
+.mini-slider{width:100%;accent-color:var(--accent);height:4px;cursor:pointer;margin:0}
+.mini-close-btn{width:30px;height:30px;border-radius:8px;border:1px solid var(--border);background:transparent;color:var(--text-muted);font-size:13px;cursor:pointer;flex-shrink:0}
+.selection-bar{position:fixed;bottom:74px;left:50%;transform:translateX(-50%) translateY(14px);z-index:35;display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;background:var(--surface);border:1px solid var(--accent);box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:opacity .18s ease,transform .18s ease}
+.selection-bar.show{opacity:1;pointer-events:auto;transform:translateX(-50%) translateY(0)}
+.sel-btn{border:none;border-radius:999px;padding:6px 13px;font-family:'Noto Naskh Arabic',sans-serif;font-size:13px;font-weight:700;cursor:pointer;background:var(--accent);color:#111}.sel-btn.secondary{background:transparent;color:var(--text);border:1px solid var(--border)}
+.settings-backdrop{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.68);backdrop-filter:blur(5px);display:none;justify-content:center;align-items:flex-end}.settings-backdrop.open{display:flex}
+.settings-sheet{width:100%;max-width:480px;max-height:88vh;background:var(--bg-elevated);border-top-left-radius:24px;border-top-right-radius:24px;border-top:1px solid var(--accent-border);display:flex;flex-direction:column;overflow:hidden;animation:slideUp .24s ease}
+@keyframes slideUp{from{transform:translateY(45px);opacity:.5}to{transform:translateY(0);opacity:1}}
+.sheet-header{padding:16px 20px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+.sheet-title{margin:0;font-size:18px;font-weight:700}.sheet-body{padding:18px 20px 30px;overflow-y:auto;display:flex;flex-direction:column;gap:20px}
+.setting-group-title{margin:0 0 10px;font-size:14px;font-weight:700;color:var(--accent)}
+.palette-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.palette-chip{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;border:1px solid var(--border);background:var(--surface);color:var(--text);font-family:'Noto Naskh Arabic',sans-serif;font-size:13.5px;cursor:pointer;text-align:right}
+.palette-chip.active,.font-btn.active{border-color:var(--accent);background:var(--accent-soft);font-weight:700}
+.swatch{width:22px;height:22px;border-radius:50%;border:1.5px solid rgba(255,255,255,.35);flex-shrink:0}
+.font-choices{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.font-btn{padding:10px 8px;border-radius:12px;border:1px solid var(--border);background:var(--surface);color:var(--text);font-size:13.5px;cursor:pointer;text-align:center}
+.size-controls{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px;border-radius:12px;background:var(--surface);border:1px solid var(--border)}
+.size-btn{width:38px;height:38px;border-radius:10px;border:1px solid var(--border);background:var(--bg-elevated);color:var(--text);font-size:18px;font-weight:700;cursor:pointer}
+.toggle-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border-radius:12px;background:var(--surface);border:1px solid var(--border);margin-bottom:8px}
+.toggle-label{font-size:14px;font-weight:600}.toggle-sub{font-size:12px;color:var(--text-muted);margin-top:2px}
+.switch{position:relative;width:46px;height:26px;flex-shrink:0}.switch input{opacity:0;width:0;height:0}
+.slider-track{position:absolute;inset:0;background:rgba(255,255,255,.16);border-radius:999px;cursor:pointer;transition:.2s}
+.slider-track:before{content:"";position:absolute;width:20px;height:20px;left:3px;top:3px;background:#fff;border-radius:50%;transition:.2s}
+.switch input:checked+.slider-track{background:var(--accent)}.switch input:checked+.slider-track:before{transform:translateX(20px)}
+.qari-select,.speed-select{width:100%;padding:11px 12px;border-radius:12px;background:var(--surface);color:var(--text);border:1px solid var(--border);font-family:'Noto Naskh Arabic',sans-serif;font-size:14px;margin-bottom:8px}
+.about-box{padding:16px;border-radius:16px;background:var(--surface);border:1px solid var(--accent-border);font-family:'Noto Naskh Arabic',serif;font-size:15px;line-height:2;color:var(--text);white-space:pre-line}
+.toast{position:fixed;top:72px;left:50%;transform:translateX(-50%) translateY(-10px);z-index:60;padding:9px 16px;border-radius:999px;background:var(--accent);color:#111;font-size:13px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .2s ease,transform .2s ease;box-shadow:var(--shadow)}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+<div class="app-shell"><div class="device-frame" id="deviceFrame">
+<div class="toast" id="toast"></div>
+<div class="selection-bar" id="selectionBar"><button class="sel-btn" id="copySelectedBtn">نسخ النص</button><button class="sel-btn" id="shareSelectedBtn">مشاركة</button><button class="sel-btn secondary" id="clearSelectionBtn">إلغاء</button></div>
+
+<section class="screen active" id="screen-home">
+<header class="top-header"><div class="header-right"><h1 class="app-title">دُعَاءُ كُمَيْل</h1></div><button class="icon-btn" id="openSettingsHome" aria-label="الإعدادات" title="الإعدادات"><div class="hamburger-lines"><span></span><span></span><span></span></div></button></header>
+<main class="home-content">
+<button class="home-card" data-target="screen-duaa"><span>دُعَاءُ كُمَيْل</span><span class="home-card-dot"></span></button>
+<button class="home-card" data-target="screen-sharh"><span>شَرْحُ الدُّعَاءِ</span><span class="home-card-dot"></span></button>
+<button class="home-card" data-target="screen-wasaya"><span>وَصَايَا الْإِمَامِ عَلِيٍّ (ع) لِكُمَيْلٍ</span><span class="home-card-dot"></span></button>
+<button class="home-card" data-target="screen-kumayl"><span>مَنْ هُوَ كُمَيْلُ بْنُ زِيَادٍ الْأَسَدِيُّ؟</span><span class="home-card-dot"></span></button>
+</main></section>
+
+<section class="screen" id="screen-duaa">
+<header class="top-header"><div class="header-right"><button class="icon-btn" data-back="screen-home" aria-label="رجوع">➜</button><h2 class="page-sub-title">دُعَاءُ كُمَيْل</h2></div><button class="icon-btn open-settings-btn" aria-label="الإعدادات"><div class="hamburger-lines"><span></span><span></span><span></span></div></button></header>
+<div class="scroll-area" id="duaaScrollArea"><div class="segment-list" id="duaaSegments"></div></div>
+<div class="bottom-dock"><button class="listen-btn" id="duaaListenBtn">إستماع</button><div class="mini-player" id="duaaMiniPlayer"><button class="mini-play-btn" id="duaaPlayPauseBtn">▶</button><div class="mini-center"><div class="mini-qari-row"><span class="mini-qari-name" id="duaaQariLabel">أبا ذر الحلواجي</span><span class="mini-time" id="duaaTimeLabel">00:00 / 02:00</span></div><input type="range" min="0" max="120" value="0" class="mini-slider" id="duaaSeekSlider"></div><button class="mini-close-btn" id="duaaHidePlayerBtn">✕</button></div></div>
+</section>
+
+<section class="screen" id="screen-sharh">
+<header class="top-header"><div class="header-right"><button class="icon-btn" data-back="screen-home">➜</button><h2 class="page-sub-title">شَرْحُ الدُّعَاءِ</h2></div><button class="icon-btn open-settings-btn"><div class="hamburger-lines"><span></span><span></span><span></span></div></button></header>
+<div class="scroll-area no-bottom-bar" id="sharhScrollArea"><div id="sharhList"></div></div>
+</section>
+
+<section class="screen" id="screen-wasaya">
+<header class="top-header"><div class="header-right"><button class="icon-btn" data-back="screen-home">➜</button><h2 class="page-sub-title">وَصَايَا الْإِمَامِ عَلِيٍّ (ع) لِكُمَيْلٍ</h2></div><button class="icon-btn open-settings-btn"><div class="hamburger-lines"><span></span><span></span><span></span></div></button></header>
+<div class="scroll-area" id="wasayaScrollArea"><div class="segment-list" id="wasayaSegments"></div></div>
+<div class="bottom-dock"><button class="listen-btn" id="wasayaListenBtn">إستماع</button><div class="mini-player" id="wasayaMiniPlayer"><button class="mini-play-btn" id="wasayaPlayPauseBtn">▶</button><div class="mini-center"><div class="mini-qari-row"><span class="mini-qari-name" id="wasayaQariLabel">أبا ذر الحلواجي</span><span class="mini-time" id="wasayaTimeLabel">00:00 / 01:30</span></div><input type="range" min="0" max="90" value="0" class="mini-slider" id="wasayaSeekSlider"></div><button class="mini-close-btn" id="wasayaHidePlayerBtn">✕</button></div></div>
+</section>
+
+<section class="screen" id="screen-kumayl">
+<header class="top-header"><div class="header-right"><button class="icon-btn" data-back="screen-home">➜</button><h2 class="page-sub-title">مَنْ هُوَ كُمَيْلُ بْنُ زِيَادٍ الْأَسَدِيُّ؟</h2></div><button class="icon-btn open-settings-btn"><div class="hamburger-lines"><span></span><span></span><span></span></div></button></header>
+<div class="scroll-area no-bottom-bar" id="kumaylScrollArea"><div id="kumaylList"></div></div>
+</section>
+
+<div class="settings-backdrop" id="settingsBackdrop"><div class="settings-sheet" role="dialog" aria-modal="true" aria-label="الإعدادات">
+<div class="sheet-header"><h3 class="sheet-title">الإعدادات</h3><button class="icon-btn" id="closeSettingsBtn">✕</button></div>
+<div class="sheet-body">
+<div><p class="setting-group-title">الألوان المريحة للعين (٦ ألوان)</p><div class="palette-grid" id="paletteGrid"></div></div>
+<div><p class="setting-group-title">نوع الخط العربي</p><div class="font-choices">
+<button class="font-btn active" data-font="'Noto Naskh Arabic', serif" data-font-name="خط النسخ">خط النسخ</button><button class="font-btn" data-font="'Reem Kufi', sans-serif" data-font-name="ريم كوفي">ريم كوفي</button><button class="font-btn" data-font="'Aref Ruqaa', serif" data-font-name="خط الرقعة">خط الرقعة</button>
+</div></div>
+<div><p class="setting-group-title">حجم الخط</p><div class="size-controls"><button class="size-btn" id="fontDecreaseBtn">−</button><span id="fontSizeValue">22 px</span><button class="size-btn" id="fontIncreaseBtn">＋</button></div></div>
+<div><p class="setting-group-title">القارئ والتمرير التلقائي</p>
+<select class="qari-select" id="qariSelect"><option value="أبا ذر الحلواجي">القارئ: أبا ذر الحلواجي</option><option value="ميثم التمار">القارئ: ميثم التمار</option><option value="عمار الكناني">القارئ: عمار الكناني</option></select>
+<div class="toggle-row"><div><div class="toggle-label">التمرير التلقائي</div><div class="toggle-sub">تحريك النص تلقائيًا مع القراءة أو الاستماع</div></div><label class="switch"><input type="checkbox" id="autoScrollToggle" checked><span class="slider-track"></span></label></div>
+<select class="speed-select" id="scrollSpeedSelect"><option value="0.7">سرعة التمرير: هادئة</option><option value="1" selected>سرعة التمرير: متوسطة</option><option value="1.45">سرعة التمرير: سريعة</option></select></div>
+<div><p class="setting-group-title">راحة القراءة والتفاعل</p>
+<div class="toggle-row"><div><div class="toggle-label">منع انطفاء الشاشة</div><div class="toggle-sub">إبقاء الشاشة مضاءة أثناء المطالعة والقراءة</div></div><label class="switch"><input type="checkbox" id="keepAwakeToggle" checked><span class="slider-track"></span></label></div>
+<div class="toggle-row"><div><div class="toggle-label">الاهتزاز اللمسي</div><div class="toggle-sub">استجابة لمسية خفيفة عند النقر والتنقل</div></div><label class="switch"><input type="checkbox" id="hapticToggle" checked><span class="slider-track"></span></label></div>
+</div>
+<div><p class="setting-group-title">حول التطبيق</p><div class="about-box">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
+أُهْدِي هَذَا الْجُهْدَ إِلَى سَيِّدِي أَمِيرِ الْمُؤْمِنِينَ عَلِيٍّ عَلَيْهِ السَّلَامُ، وَإِلَى كُمَيْلٍ النَّخَعِيِّ الَّذِي خُلِّدَ ذِكْرُهُ بِهَذَا الدُّعَاءِ، وَإِلَى أَرْوَاحِ كُلِّ مَنْ قَضَى نَحْبَهُ عَلَى وِلَايَةِ عَلِيٍّ عَلَيْهِ السَّلَامُ، وَإِلَى كُلِّ مَنْ يَفْتَحُ هَذَا التَّطْبِيقَ، وَإِلَى رُوحِ وَالِدِي الْعَزِيزِ الَّذِي يَبْقَى أَثَرُهُ حَاضِرًا فِي كُلِّ خُطْوَةٍ. لَا تَنْسَوْنَا مِنْ صَالِحِ دُعَائِكُمْ.
+(كامل الكميتي)
+8/12/2026</div></div>
+</div></div>
+</div></div>
+
+<script>
+const PALETTES=[
+{id:"royal-black",name:"الأسود الملكي",swatch:"#050507",vars:{"--bg":"#050507","--bg-elevated":"#0c0d11","--surface":"#11131a","--surface-hover":"#181b25","--border":"rgba(255,255,255,.08)","--text":"#f4f1ea","--text-muted":"#a2a6b5","--accent":"#d4af37","--accent-soft":"rgba(212,175,55,.15)","--accent-border":"rgba(212,175,55,.38)","--highlight-bg":"rgba(212,175,55,.16)","--highlight-border":"#d4af37"}},
+{id:"charcoal-grey",name:"الرمادي الفحمي",swatch:"#1b1d21",vars:{"--bg":"#1b1d21","--bg-elevated":"#22252a","--surface":"#272b31","--surface-hover":"#30353d","--border":"rgba(255,255,255,.10)","--text":"#eef0f2","--text-muted":"#b0b6c2","--accent":"#c8b273","--accent-soft":"rgba(200,178,115,.16)","--accent-border":"rgba(200,178,115,.38)","--highlight-bg":"rgba(200,178,115,.17)","--highlight-border":"#c8b273"}},
+{id:"sepia-parchment",name:"رقّ المخطوطات",swatch:"#231c14",vars:{"--bg":"#231c14","--bg-elevated":"#2c2319","--surface":"#352a1e","--surface-hover":"#413325","--border":"rgba(245,222,179,.12)","--text":"#f5ebd6","--text-muted":"#c7b596","--accent":"#e0b563","--accent-soft":"rgba(224,181,99,.16)","--accent-border":"rgba(224,181,99,.4)","--highlight-bg":"rgba(224,181,99,.18)","--highlight-border":"#e0b563"}},
+{id:"deep-plum-night",name:"سكون الليل",swatch:"#14111a",vars:{"--bg":"#14111a","--bg-elevated":"#1c1724","--surface":"#231d2d","--surface-hover":"#2c2438","--border":"rgba(255,255,255,.09)","--text":"#f2eff8","--text-muted":"#b2a9c4","--accent":"#c9a86a","--accent-soft":"rgba(201,168,106,.15)","--accent-border":"rgba(201,168,106,.38)","--highlight-bg":"rgba(201,168,106,.17)","--highlight-border":"#c9a86a"}},
+{id:"warm-sand-day",name:"رمل هادئ",swatch:"#ece5d8",vars:{"--bg":"#ece5d8","--bg-elevated":"#f5f0e6","--surface":"#e2d9c8","--surface-hover":"#d8cdb8","--border":"rgba(42,33,22,.14)","--text":"#231d15","--text-muted":"#5d5244","--accent":"#8c6223","--accent-soft":"rgba(140,98,35,.14)","--accent-border":"rgba(140,98,35,.38)","--highlight-bg":"rgba(140,98,35,.15)","--highlight-border":"#8c6223"}},
+{id:"soft-ivory",name:"عاجي ناعم",swatch:"#f6f5f0",vars:{"--bg":"#f6f5f0","--bg-elevated":"#fff","--surface":"#eceae2","--surface-hover":"#e2dfd4","--border":"rgba(25,28,34,.12)","--text":"#1b1e24","--text-muted":"#565c68","--accent":"#6b5324","--accent-soft":"rgba(107,83,36,.13)","--accent-border":"rgba(107,83,36,.35)","--highlight-bg":"rgba(107,83,36,.14)","--highlight-border":"#6b5324"}}];
+const DUAA_SEGMENTS=[
+{start:0,text:"اللَّهُمَّ إِنِّي أَسْأَلُكَ بِرَحْمَتِكَ الَّتِي وَسِعَتْ كُلَّ شَيْءٍ، وَبِقُوَّتِكَ الَّتِي قَهَرْتَ بِهَا كُلَّ شَيْءٍ، وَخَضَعَ لَهَا كُلُّ شَيْءٍ، وَذَلَّ لَهَا كُلُّ شَيْءٍ."},
+{start:14,text:"وَبِجَبَرُوتِكَ الَّتِي غَلَبْتَ بِهَا كُلَّ شَيْءٍ، وَبِعِزَّتِكَ الَّتِي لَا يَقُومُ لَهَا شَيْءٌ، وَبِعَظَمَتِكَ الَّتِي مَلَأَتْ كُلَّ شَيْءٍ، وَبِسُلْطَانِكَ الَّذِي عَلَا كُلَّ شَيْءٍ."},
+{start:28,text:"وَبِوَجْهِكَ الْبَاقِي بَعْدَ فَنَاءِ كُلِّ شَيْءٍ، وَبِأَسْمَائِكَ الَّتِي مَلَأَتْ أَرْكَانَ كُلِّ شَيْءٍ، وَبِعِلْمِكَ الَّذِي أَحَاطَ بِكُلِّ شَيْءٍ، وَبِنُورِ وَجْهِكَ الَّذِي أَضَاءَ لَهُ كُلُّ شَيْءٍ. يَا نُورُ يَا قُدُّوسُ، يَا أَوَّلَ الْأَوَّلِينَ وَيَا آخِرَ الْآخِرِينَ."},
+{start:44,text:"اللَّهُمَّ اغْفِرْ لِيَ الذُّنُوبَ الَّتِي تَهْتِكُ الْعِصَمَ، اللَّهُمَّ اغْفِرْ لِيَ الذُّنُوبَ الَّتِي تُنْزِلُ النِّقَمَ، اللَّهُمَّ اغْفِرْ لِيَ الذُّنُوبَ الَّتِي تُغَيِّرُ النِّعَمَ، اللَّهُمَّ اغْفِرْ لِيَ الذُّنُوبَ الَّتِي تَحْبِسُ الدُّعَاءَ."},
+{start:60,text:"اللَّهُمَّ اغْفِرْ لِيَ الذُّنُوبَ الَّتِي تُنْزِلُ الْبَلَاءَ، وَاغْفِرْ لِي كُلَّ ذَنْبٍ أَذْنَبْتُهُ، وَكُلَّ خَطِيئَةٍ أَخْطَأْتُهَا."},
+{start:74,text:"اللَّهُمَّ إِنِّي أَتَقَرَّبُ إِلَيْكَ بِذِكْرِكَ، وَأَسْتَشْفِعُ بِكَ إِلَى نَفْسِكَ، وَأَسْأَلُكَ بِجُودِكَ أَنْ تُدْنِيَنِي مِنْ قُرْبِكَ، وَأَنْ تُوزِعَنِي شُكْرَكَ، وَأَنْ تُلْهِمَنِي ذِكْرَكَ."},
+{start:90,text:"أَسْأَلُكَ سُؤَالَ خَاضِعٍ مُتَذَلِّلٍ خَاشِعٍ، أَنْ تُسَامِحَنِي وَتَرْحَمَنِي، وَتَجْعَلَنِي بِقِسْمِكَ رَاضِيًا قَانِعًا، وَفِي جَمِيعِ الْأَحْوَالِ مُتَوَاضِعًا."},
+{start:105,text:"يَا رَبِّ وَيَا رَبِّ وَيَا رَبِّ، هَبْنِي لِسَيِّدِي وَإِلَهِي وَمَوْلَايَ وَرَبِّي، أَتَرَانِي يَا مَوْلَايَ مُقِرًّا بِذَنْبِي، مُعْتَرِفًا بِتَقْصِيرِي، فَهَبْ لِيَ اللَّهُمَّ الْعَفْوَ وَالْمَغْفِرَةَ بِحَقِّ مَنْ أَقْسَمْتُ عَلَيْكَ بِهِ."}];
+const SHARH_ITEMS=[
+{ref:"«اللَّهُمَّ إِنِّي أَسْأَلُكَ بِرَحْمَتِكَ الَّتِي وَسِعَتْ كُلَّ شَيْءٍ»",body:"يفتتح الدعاء بالتوسل بالرحمة الإلهية الشاملة التي لا تحدّها حدود، وهي رحمة الوجود والإفاضة، ثم يترقى إلى القدرة والقهر والجبروت والعزة والعظمة والسلطان، ليُظهر أن كل موجود قائم بفيض الحق سبحانه."},
+{ref:"«وَبِوَجْهِكَ الْبَاقِي بَعْدَ فَنَاءِ كُلِّ شَيْءٍ»",body:"الوجه الإلهي في لسان العرفاء هو جهة توجه الحق إلى خلقه ومظهر أسمائه وصفاته، وبقاؤه أزلي أبدي لأن الفناء إنما يطرأ على المظاهر والممكنات دون الذات المقدسة."},
+{ref:"«اللَّهُمَّ اغْفِرْ لِيَ الذُّنُوبَ الَّتِي تَهْتِكُ الْعِصَمَ...»",body:"ينبّه الإمام علي (عليه السلام) في هذه الفقرات إلى الآثار الوضعية للذنوب؛ فبعض الذنوب يرفع ستر الحماية الإلهية، وبعضها يبدّل النعم أو يوقف استجابة الدعاء أو ينزّل البلاء، مما يدعو إلى اليقظة والمحاسبة الصادقة."},
+{ref:"«وَأَسْتَشْفِعُ بِكَ إِلَى نَفْسِكَ»",body:"من أسمى مقامات المناجاة أن يطلب العبد من الله أن يقرّبه إليه بفضل الله نفسه، مدركًا أن العبد لا يملك سببًا مستقلًا للوصول إلا ما يمنّ به المولى من توفيق ولطف."}];
+const WASAYA_SEGMENTS=[
+{start:0,title:"الوصية الأولى — لزوم ذكر الله والمداومة عليه",text:"يَا كُمَيْلُ، مُرْ أَهْلَكَ أَنْ يَرُوحُوا فِي كَسْبِ الْمَكَارِمِ، وَيُدْلِجُوا فِي حَاجَةِ مَنْ هُوَ أَحَقُّ بِهِمْ، وَعَلَيْكَ بِالذِّكْرِ الدَّائِمِ وَمُرَاقَبَةِ الْقَلْبِ."},
+{start:18,title:"الوصية الثانية — الفقه في الدين قبل العمل",text:"يَا كُمَيْلُ، أَيُّ شَيْءٍ فِي الْأَرْضِ أَفْضَلُ؟ قُلْتُ: اللَّهُ وَرَسُولُهُ وَأَمِيرُ الْمُؤْمِنِينَ أَعْلَمُ. قَالَ: مَعْرِفَةُ الْعَبْدِ نَفْسَهُ وَدِينَهُ، وَالْعَمَلُ بِمَا عَلِمَ."},
+{start:36,title:"الوصية الثالثة — الصدق والوفاء وحفظ السر",text:"يَا كُمَيْلُ، إِيَّاكَ وَالْكَذِبَ، فَإِنَّ الْكَذِبَ يَفْسِدُ الْإِيمَانَ، وَاحْفَظْ سِرَّ أَخِيكَ، وَلَا تَكُنْ مِمَّنْ يَقُولُ مَا لَا يَفْعَلُ."},
+{start:54,title:"الوصية الرابعة — الإحسان إلى الناس والتواضع",text:"يَا كُمَيْلُ، أَحْسِنْ إِلَى مَنْ أَسَاءَ إِلَيْكَ، وَتَوَاضَعْ لِلَّهِ يَرْفَعْكَ، وَاعْلَمْ أَنَّ حَقَّ الْمُؤْمِنِ عَلَى الْمُؤْمِنِ عَظِيمٌ."},
+{start:72,title:"الوصية الخامسة — الاستعداد للقاء الله بحسن السريرة",text:"يَا كُمَيْلُ، اجْعَلْ سَرِيرَتَكَ أَصْلَحَ مِنْ عَلَانِيَتِكَ، وَاجْعَلْ خَلْوَتَكَ أَنْوَرَ مِنْ جَلْوَتِكَ، فَإِنَّ لِكُلِّ سَاعَةٍ حِسَابًا."}];
+const KUMAYL_SECTIONS=[
+{title:"قصة الدعاء ومناسبة نزوله / تعليمه",text:"يُعرف دعاء كميل بدعاء الخضر (عليه السلام) الذي علّمه أمير المؤمنين علي بن أبي طالب (عليه السلام) لكميل بن زياد النخعي حين جلس معه في حجر إسماعيل أو في مسجد الكوفة ليلة النصف من شعبان، وأمره أن يدعو به في كل ليلة جمعة أو مرة في الشهر أو في العمر، لتفريج الهموم وكفاية كيد الأعداء واستنزال الرزق والمغفرة."},
+{title:"نسبه ونشأته وسيرته",text:"هو كميل بن زياد بن نهيك النخعي، من قبيلة النخع اليمانية التي حالفت بني أسد، ولُقّب بالأسدي لحلفه معهم. نشأ في بيت شجاعة وعبادة، وكان من خواص أصحاب أمير المؤمنين علي بن أبي طالب (عليه السلام) ومن الثقات البارزين في الكوفة، جمع بين الفصاحة والنجدة والزهد والورع."},
+{title:"مواقفه مع أمير المؤمنين (عليه السلام)",text:"رافق كميل الإمام عليًا (عليه السلام) في مواقفه الكبرى، وكان من أمنائه على أسراره، ومن الذين يأخذون عنه الحكم والوصايا والعلوم، كما روى عنه جملة من الخطب والأقوال المأثورة، وظل ثابتًا على العهد والولاية لا تزلزله الفتن ولا تغريه المناصب."},
+{title:"شهادته ومكان دفنه",text:"بعد أن تقدّم به السن، طلبه الحجاج بن يوسف الثقفي لعداوته الشديدة لشيعة أمير المؤمنين (عليه السلام)، فلما مثل بين يديه واجهه كميل بصلابة وشجاعة ولم يرهب تهديده، فأمر الحجاج بقتله سنة 82 هـ (وقيل 83 هـ). ودُفن كميل بن زياد في منطقة «الثوية» (الغنّات) بين النجف الأشرف والكوفة، ويُزار مرقده الشريف هناك إلى اليوم."}];
+
+const state={paletteId:"royal-black",fontFamily:"'Noto Naskh Arabic', serif",fontName:"خط النسخ",fontSize:22,qari:"أبا ذر الحلواجي",autoScroll:true,scrollSpeed:1,keepAwake:true,haptic:true,selectedText:"",selectedElement:null,duaa:{playerOpen:false,playing:false,currentTime:0,duration:120,activeIndex:0},wasaya:{playerOpen:false,playing:false,currentTime:0,duration:90,activeIndex:0}};
+const toastEl=document.getElementById("toast"),selectionBar=document.getElementById("selectionBar"),settingsBackdrop=document.getElementById("settingsBackdrop");
+function vibrate(ms){if(state.haptic&&navigator.vibrate)navigator.vibrate(ms||14)}
+function showToast(msg){toastEl.textContent=msg;toastEl.classList.add("show");clearTimeout(showToast._t);showToast._t=setTimeout(()=>toastEl.classList.remove("show"),1800)}
+function formatTime(sec){const s=Math.max(0,Math.floor(sec)),m=Math.floor(s/60),r=s%60;return String(m).padStart(2,"0")+":"+String(r).padStart(2,"0")}
+function handleSelectForShare(text,el){if(state.selectedElement&&state.selectedElement!==el)state.selectedElement.classList.remove("selected-for-action");if(state.selectedElement===el){clearSelection();return}el.classList.add("selected-for-action");state.selectedElement=el;state.selectedText=text;selectionBar.classList.add("show")}
+function clearSelection(){if(state.selectedElement){state.selectedElement.classList.remove("selected-for-action");state.selectedElement=null}state.selectedText="";selectionBar.classList.remove("show")}
+function renderDuaa(){const c=document.getElementById("duaaSegments");c.innerHTML="";DUAA_SEGMENTS.forEach((seg,idx)=>{const el=document.createElement("div");el.className="segment-item";el.dataset.index=idx;el.textContent=seg.text;el.addEventListener("click",()=>{vibrate(12);state.duaa.activeIndex=idx;state.duaa.currentTime=seg.start;updateDuaaUI(true);handleSelectForShare(seg.text,el)});c.appendChild(el)})}
+function renderSharh(){const c=document.getElementById("sharhList");c.innerHTML="";SHARH_ITEMS.forEach(item=>{const el=document.createElement("article");el.className="sharh-block";const ref=document.createElement("div");ref.className="sharh-duaa-ref";ref.textContent=item.ref;const body=document.createElement("div");body.className="sharh-body";body.textContent=item.body;el.append(ref,body);el.addEventListener("click",()=>{vibrate(10);handleSelectForShare(item.ref+"\n\n"+item.body,el)});c.appendChild(el)})}
+function renderWasaya(){const c=document.getElementById("wasayaSegments");c.innerHTML="";WASAYA_SEGMENTS.forEach((w,idx)=>{const el=document.createElement("div");el.className="segment-item";el.dataset.index=idx;const h=document.createElement("span");h.className="segment-heading";h.textContent=w.title;el.append(h,document.createTextNode(w.text));el.addEventListener("click",()=>{vibrate(12);state.wasaya.activeIndex=idx;state.wasaya.currentTime=w.start;updateWasayaUI(true);handleSelectForShare(w.title+"\n"+w.text,el)});c.appendChild(el)})}
+function renderKumayl(){const c=document.getElementById("kumaylList");c.innerHTML="";KUMAYL_SECTIONS.forEach(sec=>{const el=document.createElement("article");el.className="bio-section";const h=document.createElement("h3");h.className="bio-title";h.textContent=sec.title;const p=document.createElement("p");p.className="bio-text";p.textContent=sec.text;el.append(h,p);el.addEventListener("click",()=>{vibrate(10);handleSelectForShare(sec.title+"\n\n"+sec.text,el)});c.appendChild(el)})}
+function openScreen(id){vibrate(14);clearSelection();document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));const t=document.getElementById(id);if(t){t.classList.add("active");document.querySelectorAll(".scroll-area").forEach(a=>a.scrollTop=0)}}
+document.querySelectorAll(".home-card").forEach(b=>b.addEventListener("click",()=>openScreen(b.dataset.target)));
+document.querySelectorAll("[data-back]").forEach(b=>b.addEventListener("click",()=>openScreen(b.dataset.back)));
+function updateDuaaUI(scroll){const d=state.duaa;document.getElementById("duaaListenBtn").style.display=d.playerOpen?"none":"flex";document.getElementById("duaaMiniPlayer").classList.toggle("visible",d.playerOpen);document.getElementById("duaaPlayPauseBtn").textContent=d.playing?"❚❚":"▶";document.getElementById("duaaQariLabel").textContent=state.qari;document.getElementById("duaaSeekSlider").value=d.currentTime;document.getElementById("duaaTimeLabel").textContent=formatTime(d.currentTime)+" / "+formatTime(d.duration);const items=document.querySelectorAll("#duaaSegments .segment-item");items.forEach((e,i)=>e.classList.toggle("active-segment",i===d.activeIndex));if(scroll&&state.autoScroll&&items[d.activeIndex])items[d.activeIndex].scrollIntoView({behavior:"smooth",block:"center"})}
+function updateWasayaUI(scroll){const w=state.wasaya;document.getElementById("wasayaListenBtn").style.display=w.playerOpen?"none":"flex";document.getElementById("wasayaMiniPlayer").classList.toggle("visible",w.playerOpen);document.getElementById("wasayaPlayPauseBtn").textContent=w.playing?"❚❚":"▶";document.getElementById("wasayaQariLabel").textContent=state.qari;document.getElementById("wasayaSeekSlider").value=w.currentTime;document.getElementById("wasayaTimeLabel").textContent=formatTime(w.currentTime)+" / "+formatTime(w.duration);const items=document.querySelectorAll("#wasayaSegments .segment-item");items.forEach((e,i)=>e.classList.toggle("active-segment",i===w.activeIndex));if(scroll&&state.autoScroll&&items[w.activeIndex])items[w.activeIndex].scrollIntoView({behavior:"smooth",block:"center"})}
+document.getElementById("duaaListenBtn").addEventListener("click",()=>{vibrate(15);state.duaa.playerOpen=true;state.duaa.playing=true;updateDuaaUI(true)});
+document.getElementById("duaaPlayPauseBtn").addEventListener("click",()=>{vibrate(12);state.duaa.playing=!state.duaa.playing;updateDuaaUI(false)});
+document.getElementById("duaaHidePlayerBtn").addEventListener("click",()=>{vibrate(12);state.duaa.playing=false;state.duaa.playerOpen=false;updateDuaaUI(false)});
+document.getElementById("duaaSeekSlider").addEventListener("input",e=>{const v=Number(e.target.value);state.duaa.currentTime=v;let idx=0;DUAA_SEGMENTS.forEach((s,i)=>{if(v>=s.start)idx=i});state.duaa.activeIndex=idx;updateDuaaUI(true)});
+document.getElementById("wasayaListenBtn").addEventListener("click",()=>{vibrate(15);state.wasaya.playerOpen=true;state.wasaya.playing=true;updateWasayaUI(true)});
+document.getElementById("wasayaPlayPauseBtn").addEventListener("click",()=>{vibrate(12);state.wasaya.playing=!state.wasaya.playing;updateWasayaUI(false)});
+document.getElementById("wasayaHidePlayerBtn").addEventListener("click",()=>{vibrate(12);state.wasaya.playing=false;state.wasaya.playerOpen=false;updateWasayaUI(false)});
+document.getElementById("wasayaSeekSlider").addEventListener("input",e=>{const v=Number(e.target.value);state.wasaya.currentTime=v;let idx=0;WASAYA_SEGMENTS.forEach((s,i)=>{if(v>=s.start)idx=i});state.wasaya.activeIndex=idx;updateWasayaUI(true)});
+setInterval(()=>{if(state.duaa.playing){state.duaa.currentTime+=state.scrollSpeed;if(state.duaa.currentTime>=state.duaa.duration){state.duaa.currentTime=0;state.duaa.playing=false}let n=0;DUAA_SEGMENTS.forEach((s,i)=>{if(state.duaa.currentTime>=s.start)n=i});const changed=n!==state.duaa.activeIndex;state.duaa.activeIndex=n;updateDuaaUI(changed)}if(state.wasaya.playing){state.wasaya.currentTime+=state.scrollSpeed;if(state.wasaya.currentTime>=state.wasaya.duration){state.wasaya.currentTime=0;state.wasaya.playing=false}let n=0;WASAYA_SEGMENTS.forEach((s,i)=>{if(state.wasaya.currentTime>=s.start)n=i});const changed=n!==state.wasaya.activeIndex;state.wasaya.activeIndex=n;updateWasayaUI(changed)}},1000);
+document.getElementById("clearSelectionBtn").addEventListener("click",clearSelection);
+document.getElementById("copySelectedBtn").addEventListener("click",async()=>{vibrate(14);const txt=window.getSelection()?.toString().trim()||state.selectedText;if(!txt)return;try{await navigator.clipboard.writeText(txt)}catch{const ta=document.createElement("textarea");ta.value=txt;document.body.appendChild(ta);ta.select();document.execCommand("copy");ta.remove()}showToast("تم نسخ النص");clearSelection()});
+document.getElementById("shareSelectedBtn").addEventListener("click",async()=>{vibrate(14);const txt=window.getSelection()?.toString().trim()||state.selectedText;if(!txt)return;if(navigator.share){try{await navigator.share({title:"دُعَاءُ كُمَيْل",text:txt})}catch{}}else{try{await navigator.clipboard.writeText(txt);showToast("تم نسخ النص للمشاركة")}catch{}}clearSelection()});
+function openSettings(){vibrate(14);clearSelection();settingsBackdrop.classList.add("open")}function closeSettings(){vibrate(12);settingsBackdrop.classList.remove("open")}
+document.getElementById("openSettingsHome").addEventListener("click",openSettings);document.querySelectorAll(".open-settings-btn").forEach(b=>b.addEventListener("click",openSettings));document.getElementById("closeSettingsBtn").addEventListener("click",closeSettings);settingsBackdrop.addEventListener("click",e=>{if(e.target===settingsBackdrop)closeSettings()});
+function renderPalettes(){const grid=document.getElementById("paletteGrid");grid.innerHTML="";PALETTES.forEach(p=>{const b=document.createElement("button");b.className="palette-chip"+(state.paletteId===p.id?" active":"");const s=document.createElement("span");s.className="swatch";s.style.background=p.swatch;const t=document.createElement("span");t.textContent=p.name;b.append(s,t);b.addEventListener("click",()=>{vibrate(12);applyPalette(p.id)});grid.appendChild(b)})}
+function applyPalette(id){const p=PALETTES.find(x=>x.id===id)||PALETTES[0];state.paletteId=p.id;Object.entries(p.vars).forEach(([k,v])=>document.documentElement.style.setProperty(k,v));renderPalettes()}
+document.querySelectorAll(".font-btn").forEach(b=>b.addEventListener("click",()=>{vibrate(12);document.querySelectorAll(".font-btn").forEach(x=>x.classList.remove("active"));b.classList.add("active");state.fontFamily=b.dataset.font;state.fontName=b.dataset.fontName;document.documentElement.style.setProperty("--font-reading",state.fontFamily);showToast("الخط: "+state.fontName)}));
+function updateFontSize(delta){vibrate(10);state.fontSize=Math.min(34,Math.max(16,state.fontSize+delta));document.documentElement.style.setProperty("--font-size",state.fontSize+"px");document.getElementById("fontSizeValue").textContent=state.fontSize+" px"}
+document.getElementById("fontDecreaseBtn").addEventListener("click",()=>updateFontSize(-2));document.getElementById("fontIncreaseBtn").addEventListener("click",()=>updateFontSize(2));
+document.getElementById("qariSelect").addEventListener("change",e=>{state.qari=e.target.value;updateDuaaUI(false);updateWasayaUI(false);showToast("القارئ: "+state.qari)});
+document.getElementById("autoScrollToggle").addEventListener("change",e=>{state.autoScroll=e.target.checked;showToast(state.autoScroll?"التمرير التلقائي مفعّل":"التمرير التلقائي متوقف")});
+document.getElementById("scrollSpeedSelect").addEventListener("change",e=>{state.scrollSpeed=Number(e.target.value)});
+let wakeLockSentinel=null;async function requestWakeLock(){if(!state.keepAwake)return;if("wakeLock"in navigator){try{wakeLockSentinel=await navigator.wakeLock.request("screen")}catch{}}}
+document.getElementById("keepAwakeToggle").addEventListener("change",async e=>{state.keepAwake=e.target.checked;if(state.keepAwake){await requestWakeLock();showToast("تم تفعيل منع انطفاء الشاشة")}else{if(wakeLockSentinel){try{await wakeLockSentinel.release()}catch{}wakeLockSentinel=null}showToast("تم إيقاف منع انطفاء الشاشة")}});
+document.getElementById("hapticToggle").addEventListener("change",e=>{state.haptic=e.target.checked;if(state.haptic)vibrate(18);showToast(state.haptic?"الاهتزاز اللمسي مفعّل":"الاهتزاز اللمسي متوقف")});
+renderDuaa();renderSharh();renderWasaya();renderKumayl();applyPalette("royal-black");updateDuaaUI(false);updateWasayaUI(false);requestWakeLock();
+</script>
+</body>
+</html>
