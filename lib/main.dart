@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:url_launcher/url_launcher.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 
 void main() {
@@ -42,6 +43,18 @@ class _DuaKumaylScreenState extends State<DuaKumaylScreen> {
     super.initState();
     _controller = WebViewController()
       ..setJavaScriptMode(JavaScriptMode.unrestricted)
+      ..addJavaScriptChannel(
+        'ExternalLinks',
+        onMessageReceived: (JavaScriptMessage message) async {
+          final uri = Uri.tryParse(message.message);
+          if (uri == null || uri.scheme != 'https') return;
+          try {
+            await launchUrl(uri, mode: LaunchMode.externalApplication);
+          } catch (_) {
+            // Keep the app open if the external browser cannot be launched.
+          }
+        },
+      )
       ..setBackgroundColor(const Color(0xFF030305))
       ..loadFlutterAsset('assets/web/index.html');
   }
@@ -50,7 +63,13 @@ class _DuaKumaylScreenState extends State<DuaKumaylScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: const Color(0xFF030305),
-      body: WebViewWidget(controller: _controller),
+      body: SafeArea(
+        top: true,
+        bottom: true,
+        left: true,
+        right: true,
+        child: WebViewWidget(controller: _controller),
+      ),
     );
   }
 }
