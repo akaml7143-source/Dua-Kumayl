@@ -60,7 +60,7 @@ jobs:
           if "android.permission.VIBRATE" not in xml:
               permissions.append('    <uses-permission android:name="android.permission.VIBRATE" />')
           if permissions:
-              xml = xml.replace("<application", "\\n".join(permissions) + "\\n    <application", 1)
+              xml = xml.replace("<application", "\n".join(permissions) + "\n    <application", 1)
           xml = xml.replace('android:label="build_app"', 'android:label="Dua Kumayl"')
           xml = xml.replace('android:label="dua_kumayl"', 'android:label="Dua Kumayl"')
           manifest.write_text(xml)
