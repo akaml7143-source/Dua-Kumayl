@@ -69,6 +69,10 @@ jobs:
         working-directory: build_app
         run: flutter pub add webview_flutter
 
+      - name: Add external link launcher
+        working-directory: build_app
+        run: flutter pub add url_launcher
+
       - name: Build release APK
         working-directory: build_app
         run: flutter build apk --release
