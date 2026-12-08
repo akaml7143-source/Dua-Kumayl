@@ -1,0 +1,81 @@
+name: Build Dua Kumayl Android APK
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'assets/**'
+      - 'lib/**'
+      - '.github/workflows/android.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Generate Android wrapper
+        run: |
+          flutter create --project-name dua_kumayl --org com.akaml7143 --platforms android build_app
+          cp lib/main.dart build_app/lib/main.dart
+          mkdir -p build_app/assets/web
+          cp assets/web/index.html build_app/assets/web/index.html
+          python3 - <<'PY'
+          from pathlib import Path
+
+          pubspec = Path("build_app/pubspec.yaml")
+          text = pubspec.read_text()
+          marker = "  uses-material-design: true"
+          if marker not in text:
+              raise SystemExit("Could not find Flutter asset section in generated pubspec.yaml")
+          text = text.replace(
+              marker,
+              marker + "\n\n  assets:\n    - assets/web/index.html",
+              1,
+          )
+          pubspec.write_text(text)
+
+          manifest = Path("build_app/android/app/src/main/AndroidManifest.xml")
+          xml = manifest.read_text()
+          if "android.permission.INTERNET" not in xml:
+              xml = xml.replace(
+                  "<application",
+                  '    <uses-permission android:name="android.permission.INTERNET" />\n    <application',
+                  1,
+              )
+          xml = xml.replace('android:label="build_app"', 'android:label="Dua Kumayl"')
+          xml = xml.replace('android:label="dua_kumayl"', 'android:label="Dua Kumayl"')
+          manifest.write_text(xml)
+          PY
+
+      - name: Add embedded WebView
+        working-directory: build_app
+        run: flutter pub add webview_flutter
+
+      - name: Build release APK
+        working-directory: build_app
+        run: flutter build apk --release
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Dua-Kumayl-APK
+          path: build_app/build/app/outputs/flutter-apk/app-release.apk
+          if-no-files-found: error
