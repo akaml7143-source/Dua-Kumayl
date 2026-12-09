@@ -37,6 +37,7 @@ jobs:
           cp lib/main.dart build_app/lib/main.dart
           mkdir -p build_app/assets/web
           cp assets/web/index.html build_app/assets/web/index.html
+          cp assets/web/Dua_Kumayl_Imam_Ali_Shrine_Icon.png build_app/assets/web/Dua_Kumayl_Imam_Ali_Shrine_Icon.png
           python3 - <<'PY'
           from pathlib import Path
 
@@ -47,7 +48,7 @@ jobs:
               raise SystemExit("Could not find Flutter asset section in generated pubspec.yaml")
           text = text.replace(
               marker,
-              marker + "\n\n  assets:\n    - assets/web/index.html",
+              marker + "\n\n  assets:\n    - assets/web/index.html\n    - assets/web/Dua_Kumayl_Imam_Ali_Shrine_Icon.png",
               1,
           )
           pubspec.write_text(text)
@@ -74,6 +75,19 @@ jobs:
         working-directory: build_app
         run: flutter pub add flutter_inappwebview:^6.1.5 dio:^5.9.0 path_provider:^2.1.5 just_audio:^0.10.6
 
+      - name: Configure launcher icon
+        working-directory: build_app
+        run: |
+          flutter pub add --dev flutter_launcher_icons
+          cat >> pubspec.yaml <<'YAML'
+
+          flutter_launcher_icons:
+            android: true
+            ios: false
+            image_path: "assets/web/Dua_Kumayl_Imam_Ali_Shrine_Icon.png"
+            min_sdk_android: 21
+          YAML
+          dart run flutter_launcher_icons
       - name: Add external link launcher
         working-directory: build_app
         run: flutter pub add url_launcher
