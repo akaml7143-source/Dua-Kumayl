@@ -55,7 +55,7 @@ html,body{margin:0;padding:0;min-height:100vh;background:#030305;color:var(--tex
 .selection-bar.show{opacity:1;pointer-events:auto;transform:translateX(-50%) translateY(0)}
 .sel-btn{border:none;border-radius:999px;padding:6px 13px;font-family:'Noto Naskh Arabic',sans-serif;font-size:13px;font-weight:700;cursor:pointer;background:var(--accent);color:#111}.sel-btn.secondary{background:transparent;color:var(--text);border:1px solid var(--border)}
 .settings-backdrop{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.68);backdrop-filter:blur(5px);display:none;justify-content:center;align-items:flex-end}.settings-backdrop.open{display:flex}
-.settings-sheet{width:100%;max-width:480px;max-height:88vh;background:var(--bg-elevated);border-top-left-radius:24px;border-top-right-radius:24px;border-top:1px solid var(--accent-border);display:flex;flex-direction:column;overflow:hidden;animation:slideUp .24s ease}
+.settings-sheet{width:100%;max-width:560px;height:auto;max-height:calc(100dvh - env(safe-area-inset-top) - 8px);max-height:94vh;background:var(--bg-elevated);border-top-left-radius:24px;border-top-right-radius:24px;border-top:1px solid var(--accent-border);display:flex;flex-direction:column;min-height:0;overflow:hidden;animation:slideUp .24s ease}.sheet-body{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-gutter:stable;padding-bottom:calc(30px + env(safe-area-inset-bottom))}.settings-accordion{width:100%;min-width:0}.settings-accordion-trigger{width:100%;min-height:54px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 16px;border:1px solid var(--border);border-radius:14px;background:var(--surface);color:var(--text);font:700 15px 'Noto Naskh Arabic',sans-serif;text-align:right;cursor:pointer}.settings-accordion-panel{padding:12px 3px 4px}.settings-accordion-panel[hidden]{display:none}.settings-backdrop{align-items:flex-end;padding-top:env(safe-area-inset-top)}
 @keyframes slideUp{from{transform:translateY(45px);opacity:.5}to{transform:translateY(0);opacity:1}}
 .sheet-header{padding:16px 20px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
 .sheet-title{margin:0;font-size:18px;font-weight:700}.sheet-body{padding:18px 20px 30px;overflow-y:auto;display:flex;flex-direction:column;gap:20px}
@@ -176,8 +176,8 @@ html,body{width:100%;height:100%;height:100dvh;min-height:0;overflow:hidden}
 <button class="font-btn active" data-font="'Noto Naskh Arabic', serif" data-font-name="خط النسخ">خط النسخ</button><button class="font-btn" data-font="'Reem Kufi', sans-serif" data-font-name="ريم كوفي">ريم كوفي</button><button class="font-btn" data-font="'Aref Ruqaa', serif" data-font-name="خط الرقعة">خط الرقعة</button>
 </div></div>
 </div>
-<div><p class="setting-group-title">حجم الخط</p><div class="size-controls"><button class="size-btn" id="fontDecreaseBtn">−</button><span id="fontSizeValue">22 px</span><button class="size-btn" id="fontIncreaseBtn">＋</button></div></div>
-<div><p class="setting-group-title">القارئ والتمرير التلقائي</p>
+<div class="settings-accordion"><button class="settings-accordion-trigger" type="button" data-panel="fontSizePanel" aria-expanded="false"><span>حجم الخط</span><span class="accordion-chevron">⌄</span></button><div class="settings-accordion-panel" id="fontSizePanel" hidden><div><p class="setting-group-title">حجم الخط</p><div class="size-controls"><button class="size-btn" id="fontDecreaseBtn">−</button><span id="fontSizeValue">22 px</span><button class="size-btn" id="fontIncreaseBtn">＋</button></div></div></div></div>
+<div class="settings-accordion"><button class="settings-accordion-trigger" type="button" data-panel="audioPanel" aria-expanded="false"><span>تحميل الصوت والقراء</span><span class="accordion-chevron">⌄</span></button><div class="settings-accordion-panel" id="audioPanel" hidden><div><p class="setting-group-title">القارئ والتمرير التلقائي</p>
 <select class="qari-select" id="qariSelect"><option value="الشيخ شبر معله">القارئ: الشيخ شبر معله</option><option value="الحاج باسم الكربلائي">القارئ: الحاج باسم الكربلائي</option><option value="أبا ذر الحلواجي">القارئ: أبا ذر الحلواجي</option></select>
 <div class="reader-downloads" aria-label="قائمة القراء">
 <article class="reader-row"><div class="reader-avatar">ش م</div><div class="reader-info"><strong>الشيخ شبر معله</strong><span>قارئ دعاء كميل</span><small>التحميل من المصدر الخارجي</small></div><a class="reader-download-btn" href="https://www.dorar-aliraq.net/mp3/download-mp3/56599" aria-label="تحميل الشيخ شبر معله">تحميل <span>↓</span></a></article>
@@ -187,15 +187,16 @@ html,body{width:100%;height:100%;height:100dvh;min-height:0;overflow:hidden}
 <p class="settings-hint">يمكن إضافة قرّاء آخرين لاحقاً. حجم الملف ونسبة التحميل يعرضهما مصدر الملف عند فتح صفحة التحميل؛ لا يعرض التطبيق نسبة وهمية لملف لم يبدأ تنزيله.</p>
 <p class="settings-hint">القائمة قابلة لإضافة قرّاء آخرين مستقبلاً. أزرار التحميل تفتح صفحة الملف لدى المصدر الخارجي.</p>
 <div class="toggle-row"><div><div class="toggle-label">التمرير التلقائي</div><div class="toggle-sub">تحريك النص تلقائيًا مع القراءة أو الاستماع</div></div><label class="switch"><input type="checkbox" id="autoScrollToggle" checked><span class="slider-track"></span></label></div>
-<select class="speed-select" id="scrollSpeedSelect"><option value="0.7">سرعة التمرير: هادئة</option><option value="1" selected>سرعة التمرير: متوسطة</option><option value="1.45">سرعة التمرير: سريعة</option></select></div>
-<div><p class="setting-group-title">راحة القراءة والتفاعل</p>
+<select class="speed-select" id="scrollSpeedSelect"><option value="0.7">سرعة التمرير: هادئة</option><option value="1" selected>سرعة التمرير: متوسطة</option><option value="1.45">سرعة التمرير: سريعة</option></select></div></div></div>
+<div class="settings-accordion"><button class="settings-accordion-trigger" type="button" data-panel="comfortPanel" aria-expanded="false"><span>راحة القراءة والتفاعل</span><span class="accordion-chevron">⌄</span></button><div class="settings-accordion-panel" id="comfortPanel" hidden><div><p class="setting-group-title">راحة القراءة والتفاعل</p>
 <div class="toggle-row"><div><div class="toggle-label">منع انطفاء الشاشة</div><div class="toggle-sub">إبقاء الشاشة مضاءة أثناء المطالعة والقراءة</div></div><label class="switch"><input type="checkbox" id="keepAwakeToggle" checked><span class="slider-track"></span></label></div>
 <div class="toggle-row"><div><div class="toggle-label">الاهتزاز اللمسي</div><div class="toggle-sub">استجابة لمسية خفيفة عند النقر والتنقل</div></div><label class="switch"><input type="checkbox" id="hapticToggle" checked><span class="slider-track"></span></label></div>
-</div>
-<div><p class="setting-group-title">حول التطبيق</p><div class="about-box">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
+</div></div></div>
+
+<div class="settings-accordion"><button class="settings-accordion-trigger" type="button" data-panel="aboutPanel" aria-expanded="false"><span>حول التطبيق والمحتوى</span><span class="accordion-chevron">⌄</span></button><div class="settings-accordion-panel" id="aboutPanel" hidden><div><p class="setting-group-title">حول التطبيق</p><div class="about-box">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
 أُهْدِي هَذَا الْجُهْدَ إِلَى سَيِّدِي أَمِيرِ الْمُؤْمِنِينَ عَلِيٍّ عَلَيْهِ السَّلَامُ، وَإِلَى كُمَيْلٍ النَّخَعِيِّ الَّذِي خُلِّدَ ذِكْرُهُ بِهَذَا الدُّعَاءِ، وَإِلَى أَرْوَاحِ كُلِّ مَنْ قَضَى نَحْبَهُ عَلَى وِلَايَةِ عَلِيٍّ عَلَيْهِ السَّلَامُ، وَإِلَى كُلِّ مَنْ يَفْتَحُ هَذَا التَّطْبِيقَ، وَإِلَى رُوحِ وَالِدِي الْعَزِيزِ الَّذِي يَبْقَى أَثَرُهُ حَاضِرًا فِي كُلِّ خُطْوَةٍ. لَا تَنْسَوْنَا مِنْ صَالِحِ دُعَائِكُمْ.
 (كامل الكميتي)
-8/12/2026</div></div>
+8/12/2026</div></div></div></div>
 </div></div>
 </div></div>
 
