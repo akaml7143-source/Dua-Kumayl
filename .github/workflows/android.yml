@@ -80,12 +80,18 @@ jobs:
 
       - name: Fix InAppWebView Android ProGuard compatibility
         run: |
-          plugin_gradle=$(find "$HOME/.pub-cache/hosted/pub.dev" -path '*/flutter_inappwebview_android-*/android/build.gradle' -print -quit)
-          if [ -z "$plugin_gradle" ]; then
+          mapfile -t plugin_files < <(find "$HOME/.pub-cache/hosted/pub.dev" -path '*/flutter_inappwebview_android-*/android/build.gradle' -type f)
+          if [ "${#plugin_files[@]}" -eq 0 ]; then
             echo "flutter_inappwebview_android Gradle file not found"
             exit 1
           fi
-          sed -i "s/proguard-android\.txt/proguard-android-optimize.txt/g" "$plugin_gradle"
+          for plugin_gradle in "${plugin_files[@]}"; do
+            sed -i 's/proguard-android\.txt/proguard-android-optimize.txt/g' "$plugin_gradle"
+          done
+          if grep -n 'proguard-android\.txt' "${plugin_files[@]}"; then
+            echo "Legacy ProGuard configuration remains"
+            exit 1
+          fi
 
       - name: Build release APK
         working-directory: build_app
