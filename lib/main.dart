@@ -63,12 +63,12 @@ class _DuaKumaylScreenState extends State<DuaKumaylScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: const Color(0xFF030305),
+      resizeToAvoidBottomInset: true,
       body: SafeArea(
-        top: true,
-        bottom: true,
-        left: true,
-        right: true,
-        child: WebViewWidget(controller: _controller),
+        minimum: EdgeInsets.zero,
+        child: SizedBox.expand(
+          child: WebViewWidget(controller: _controller),
+        ),
       ),
     );
   }
