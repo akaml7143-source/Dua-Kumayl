@@ -121,10 +121,13 @@ class _DuaKumaylScreenState extends State<DuaKumaylScreen> {
       ..addJavaScriptChannel(
         'ReaderDownloads',
         onMessageReceived: (JavaScriptMessage message) {
-          final source = readerSources.cast<ReaderSource?>().firstWhere(
-                (item) => item?.url == message.message,
-                orElse: () => null,
-              );
+          ReaderSource? source;
+          for (final item in readerSources) {
+            if (item.url == message.message) {
+              source = item;
+              break;
+            }
+          }
           if (source == null || !mounted) return;
           Navigator.of(context).push(
             MaterialPageRoute<void>(
@@ -401,7 +404,7 @@ class _ReaderAudioPageState extends State<ReaderAudioPage> {
                 decoration: BoxDecoration(
                   color: const Color(0xFF11131A),
                   borderRadius: BorderRadius.circular(14),
-                  border: Border.all(color: appAccent.withValues(alpha: .35)),
+                  border: Border.all(color: appAccent.withOpacity(.35)),
                 ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -571,9 +574,6 @@ class _ReaderAudioPageState extends State<ReaderAudioPage> {
                     mediaPlaybackRequiresUserGesture: true,
                     supportZoom: false,
                   ),
-                  onWebViewCreated: (controller) {
-                    _webController = controller;
-                  },
                   onProgressChanged: (controller, progress) {
                     if (mounted) setState(() => _pageProgress = progress);
                   },
