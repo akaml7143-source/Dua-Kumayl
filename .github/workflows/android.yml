@@ -78,6 +78,15 @@ jobs:
         working-directory: build_app
         run: flutter pub add url_launcher
 
+      - name: Fix InAppWebView Android ProGuard compatibility
+        run: |
+          plugin_gradle=$(find "$HOME/.pub-cache/hosted/pub.dev" -path '*/flutter_inappwebview_android-*/android/build.gradle' -print -quit)
+          if [ -z "$plugin_gradle" ]; then
+            echo "flutter_inappwebview_android Gradle file not found"
+            exit 1
+          fi
+          sed -i "s/proguard-android\.txt/proguard-android-optimize.txt/g" "$plugin_gradle"
+
       - name: Build release APK
         working-directory: build_app
         run: flutter build apk --release
