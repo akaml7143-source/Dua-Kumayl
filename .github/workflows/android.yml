@@ -70,6 +70,10 @@ jobs:
         working-directory: build_app
         run: flutter pub add webview_flutter
 
+      - name: Add private audio storage and offline playback
+        working-directory: build_app
+        run: flutter pub add flutter_inappwebview:^6.1.5 dio:^5.9.0 path_provider:^2.1.5 just_audio:^0.10.6
+
       - name: Add external link launcher
         working-directory: build_app
         run: flutter pub add url_launcher
