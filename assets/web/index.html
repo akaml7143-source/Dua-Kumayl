@@ -78,13 +78,13 @@ html,body{margin:0;padding:0;min-height:100vh;background:#030305;color:var(--tex
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 
 /* Responsive screens and content sizing */
-html,body{width:100%;height:100%;min-height:100%;overflow:hidden}
-.app-shell{height:100%;min-height:0}
-.device-frame{height:100%;min-height:0;overflow:hidden}
+html,body{width:100%;height:100%;height:100dvh;min-height:0;overflow:hidden}
+.app-shell{height:100%;height:100dvh;min-height:0;width:100%;align-items:center}
+.device-frame{width:100%;max-width:760px;height:100%;height:100dvh;min-height:0;overflow:hidden}
 .screen{min-height:0;min-width:0}
 .screen.active{min-height:0}
 .home-content{min-height:0;overflow-y:auto;overscroll-behavior:contain}
-.scroll-area{min-height:0;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.scroll-area{min-height:0;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-gutter:stable}
 .bottom-dock{flex-shrink:0}
 .settings-sheet{max-height:min(88dvh,calc(100dvh - 18px))}
 .settings-accordion{display:flex;flex-direction:column;gap:8px}
@@ -94,12 +94,16 @@ html,body{width:100%;height:100%;min-height:100%;overflow:hidden}
 .settings-accordion-trigger[aria-expanded="true"] .accordion-chevron{transform:rotate(180deg)}
 .settings-accordion-panel[hidden]{display:none}
 .settings-accordion-panel{padding:4px 2px 2px}
-.reader-downloads{display:grid;grid-template-columns:1fr;gap:8px;margin:8px 0 6px}
-.reader-download-btn{display:flex;align-items:center;justify-content:center;min-height:42px;padding:9px 12px;border-radius:12px;border:1px solid var(--accent-border);background:var(--accent-soft);color:var(--text);text-decoration:none;text-align:center;font-size:13px;font-weight:700}
+.reader-downloads{display:grid;grid-template-columns:1fr;gap:10px;margin:10px 0 8px}
+.reader-row{display:grid;grid-template-columns:48px minmax(0,1fr) auto;align-items:center;gap:11px;padding:12px;border:1px solid var(--border);border-radius:15px;background:var(--surface);min-width:0}
+.reader-avatar{width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:linear-gradient(145deg,var(--accent-soft),var(--surface-hover));border:1px solid var(--accent-border);color:var(--accent);font-size:14px;font-weight:800}
+.reader-info{display:flex;flex-direction:column;gap:2px;min-width:0}.reader-info strong{font-size:14px;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.reader-info span{font-size:12px;color:var(--text-muted)}.reader-info small{font-size:10.5px;color:var(--text-muted);opacity:.8}
+.reader-download-btn{display:flex;align-items:center;justify-content:center;gap:6px;min-width:76px;min-height:38px;padding:7px 10px;border-radius:11px;border:1px solid var(--accent-border);background:var(--accent-soft);color:var(--text);text-decoration:none;text-align:center;font-size:12px;font-weight:700;white-space:nowrap}.reader-download-btn span{font-size:16px;color:var(--accent)}.listen-icon{font-size:15px;color:var(--accent);line-height:1}
+@media(min-width:620px){.reader-downloads{grid-template-columns:1fr 1fr}.reader-row{grid-template-columns:48px minmax(0,1fr) auto}}
 .settings-hint,.content-note{padding:12px 14px;border-radius:13px;background:var(--surface);border:1px solid var(--border);color:var(--text-muted);font-size:13px;line-height:1.9}
 .content-note{margin-bottom:14px}
 .content-note a,.book-source-link{color:var(--accent);font-weight:700;text-decoration:underline}
-.sharh-body{white-space:pre-line}
+.sharh-body{white-space:pre-line;margin:0 0 12px;color:var(--text-muted);font-size:13px;line-height:1.8}.sharh-aspect{padding:12px 13px;margin-top:9px;border-radius:12px;background:var(--bg-elevated);border:1px solid var(--border)}.sharh-aspect h4{margin:0 0 6px;color:var(--accent);font-size:14px}.sharh-aspect p{margin:0;color:var(--text);font-size:14px;line-height:2}
 .home-card:active{transform:scale(.97);filter:brightness(1.12);box-shadow:0 0 0 3px var(--accent-soft),0 8px 26px rgba(0,0,0,.3)}
 .home-card.tap-feedback{animation:cardTapFeedback .34s ease}
 @keyframes cardTapFeedback{0%{transform:scale(1)}35%{transform:scale(.975);box-shadow:0 0 0 4px var(--accent-soft),0 8px 28px rgba(0,0,0,.35)}100%{transform:scale(1)}}
@@ -136,20 +140,20 @@ html,body{width:100%;height:100%;min-height:100%;overflow:hidden}
 <section class="screen" id="screen-duaa">
 <header class="top-header"><div class="header-right"><button class="icon-btn" data-back="screen-home" aria-label="رجوع">➜</button><h2 class="page-sub-title">دُعَاءُ كُمَيْل</h2></div><button class="icon-btn open-settings-btn" aria-label="الإعدادات"><div class="hamburger-lines"><span></span><span></span><span></span></div></button></header>
 <div class="scroll-area" id="duaaScrollArea"><div class="segment-list" id="duaaSegments"></div></div>
-<div class="bottom-dock"><button class="listen-btn" id="duaaListenBtn">إستماع</button><div class="mini-player" id="duaaMiniPlayer"><button class="mini-play-btn" id="duaaPlayPauseBtn">▶</button><div class="mini-center"><div class="mini-qari-row"><span class="mini-qari-name" id="duaaQariLabel">أبا ذر الحلواجي</span><span class="mini-time" id="duaaTimeLabel">00:00 / 02:00</span></div><input type="range" min="0" max="120" value="0" class="mini-slider" id="duaaSeekSlider"></div><button class="mini-close-btn" id="duaaHidePlayerBtn">✕</button></div></div>
+<div class="bottom-dock"><button class="listen-btn" id="duaaListenBtn"><span class="listen-icon" aria-hidden="true">▶</span><span>استماع</span></button><div class="mini-player" id="duaaMiniPlayer"><button class="mini-play-btn" id="duaaPlayPauseBtn">▶</button><div class="mini-center"><div class="mini-qari-row"><span class="mini-qari-name" id="duaaQariLabel">أبا ذر الحلواجي</span><span class="mini-time" id="duaaTimeLabel">00:00 / 02:00</span></div><input type="range" min="0" max="120" value="0" class="mini-slider" id="duaaSeekSlider"></div><button class="mini-close-btn" id="duaaHidePlayerBtn">✕</button></div></div>
 </section>
 
 <section class="screen" id="screen-sharh">
 <header class="top-header"><div class="header-right"><button class="icon-btn" data-back="screen-home">➜</button><h2 class="page-sub-title">شَرْحُ الدُّعَاءِ</h2></div><button class="icon-btn open-settings-btn"><div class="hamburger-lines"><span></span><span></span><span></span></div></button></header>
 <div class="scroll-area no-bottom-bar" id="sharhScrollArea">
-<div class="content-note">شرح تعليمي موسّع بصياغة مستقلة يغطي محاور الدعاء على ضوء موضوعات كتاب السيد عبد الأعلى السبزواري، وليس نقلاً حرفياً عن الكتاب. <a class="book-source-link" href="https://lib.rafed.net/view.php?b_id=2841&type=c_fbook">مطالعة الكتاب الأصلي</a></div>
+<div class="content-note">شرح تعليمي منظّم إلى جوانب لغوية وعرفانية وموضوعية، مستند إلى موضوعات الكتاب ومراجعته. النص هنا تلخيص وصياغة تعليمية مستقلة، وليس نقلاً حرفياً ولا ادعاءً بأنه نص المؤلف. <a class="book-source-link" href="https://lib.rafed.net/view.php?b_id=2841&type=c_fbook">مطالعة الكتاب الأصلي</a></div>
 <div id="sharhList"></div></div>
 </section>
 
 <section class="screen" id="screen-wasaya">
 <header class="top-header"><div class="header-right"><button class="icon-btn" data-back="screen-home">➜</button><h2 class="page-sub-title">وَصَايَا الْإِمَامِ عَلِيٍّ (ع) لِكُمَيْلٍ</h2></div><button class="icon-btn open-settings-btn"><div class="hamburger-lines"><span></span><span></span><span></span></div></button></header>
 <div class="scroll-area" id="wasayaScrollArea"><div class="content-note">نص وصية الإمام علي عليه السلام لكميل كما ورد في رواية الأمالي، مقسّم إلى فقرات لتسهيل القراءة. <a class="book-source-link" href="https://thaqalayn.com/ar/chapter/13/29/3">مصدر الرواية</a></div><div class="segment-list" id="wasayaSegments"></div></div>
-<div class="bottom-dock"><button class="listen-btn" id="wasayaListenBtn">إستماع</button><div class="mini-player" id="wasayaMiniPlayer"><button class="mini-play-btn" id="wasayaPlayPauseBtn">▶</button><div class="mini-center"><div class="mini-qari-row"><span class="mini-qari-name" id="wasayaQariLabel">أبا ذر الحلواجي</span><span class="mini-time" id="wasayaTimeLabel">00:00 / 01:30</span></div><input type="range" min="0" max="90" value="0" class="mini-slider" id="wasayaSeekSlider"></div><button class="mini-close-btn" id="wasayaHidePlayerBtn">✕</button></div></div>
+<div class="bottom-dock"><button class="listen-btn" id="wasayaListenBtn"><span class="listen-icon" aria-hidden="true">▶</span><span>استماع</span></button><div class="mini-player" id="wasayaMiniPlayer"><button class="mini-play-btn" id="wasayaPlayPauseBtn">▶</button><div class="mini-center"><div class="mini-qari-row"><span class="mini-qari-name" id="wasayaQariLabel">أبا ذر الحلواجي</span><span class="mini-time" id="wasayaTimeLabel">00:00 / 01:30</span></div><input type="range" min="0" max="90" value="0" class="mini-slider" id="wasayaSeekSlider"></div><button class="mini-close-btn" id="wasayaHidePlayerBtn">✕</button></div></div>
 </section>
 
 <section class="screen" id="screen-kumayl">
@@ -173,11 +177,12 @@ html,body{width:100%;height:100%;min-height:100%;overflow:hidden}
 <div><p class="setting-group-title">حجم الخط</p><div class="size-controls"><button class="size-btn" id="fontDecreaseBtn">−</button><span id="fontSizeValue">22 px</span><button class="size-btn" id="fontIncreaseBtn">＋</button></div></div>
 <div><p class="setting-group-title">القارئ والتمرير التلقائي</p>
 <select class="qari-select" id="qariSelect"><option value="الشيخ شبر معله">القارئ: الشيخ شبر معله</option><option value="الحاج باسم الكربلائي">القارئ: الحاج باسم الكربلائي</option><option value="أبا ذر الحلواجي">القارئ: أبا ذر الحلواجي</option></select>
-<div class="reader-downloads">
-<a class="reader-download-btn" href="https://www.dorar-aliraq.net/mp3/download-mp3/56599">تحميل صوت الشيخ شبر معله</a>
-<a class="reader-download-btn" href="https://www.dorar-aliraq.net/mp3/دعاء-كميل-باسم-الكربلائي">تحميل صوت الحاج باسم الكربلائي</a>
-<a class="reader-download-btn" href="https://www.dorar-aliraq.net/mp3/دعاء-كميل-بن-زياد-ابو-ذر-الحلواجي">تحميل صوت أبا ذر الحلواجي</a>
+<div class="reader-downloads" aria-label="قائمة القراء">
+<article class="reader-row"><div class="reader-avatar">ش م</div><div class="reader-info"><strong>الشيخ شبر معله</strong><span>قارئ دعاء كميل</span><small>التحميل من المصدر الخارجي</small></div><a class="reader-download-btn" href="https://www.dorar-aliraq.net/mp3/download-mp3/56599" aria-label="تحميل الشيخ شبر معله">تحميل <span>↓</span></a></article>
+<article class="reader-row"><div class="reader-avatar">ب ك</div><div class="reader-info"><strong>الحاج باسم الكربلائي</strong><span>رادود إسلامي</span><small>التحميل من المصدر الخارجي</small></div><a class="reader-download-btn" href="https://www.dorar-aliraq.net/mp3/دعاء-كميل-باسم-الكربلائي" aria-label="تحميل الحاج باسم الكربلائي">تحميل <span>↓</span></a></article>
+<article class="reader-row"><div class="reader-avatar">أ ح</div><div class="reader-info"><strong>أبو ذر الحلواجي</strong><span>قارئ دعاء كميل</span><small>التحميل من المصدر الخارجي</small></div><a class="reader-download-btn" href="https://www.dorar-aliraq.net/mp3/دعاء-كميل-بن-زياد-ابو-ذر-الحلواجي" aria-label="تحميل أبي ذر الحلواجي">تحميل <span>↓</span></a></article>
 </div>
+<p class="settings-hint">يمكن إضافة قرّاء آخرين لاحقاً. حجم الملف ونسبة التحميل يعرضهما مصدر الملف عند فتح صفحة التحميل؛ لا يعرض التطبيق نسبة وهمية لملف لم يبدأ تنزيله.</p>
 <p class="settings-hint">القائمة قابلة لإضافة قرّاء آخرين مستقبلاً. أزرار التحميل تفتح صفحة الملف لدى المصدر الخارجي.</p>
 <div class="toggle-row"><div><div class="toggle-label">التمرير التلقائي</div><div class="toggle-sub">تحريك النص تلقائيًا مع القراءة أو الاستماع</div></div><label class="switch"><input type="checkbox" id="autoScrollToggle" checked><span class="slider-track"></span></label></div>
 <select class="speed-select" id="scrollSpeedSelect"><option value="0.7">سرعة التمرير: هادئة</option><option value="1" selected>سرعة التمرير: متوسطة</option><option value="1.45">سرعة التمرير: سريعة</option></select></div>
@@ -212,8 +217,45 @@ function formatTime(sec){const s=Math.max(0,Math.floor(sec)),m=Math.floor(s/60),
 function handleSelectForShare(text,el){if(state.selectedElement&&state.selectedElement!==el)state.selectedElement.classList.remove("selected-for-action");if(state.selectedElement===el){clearSelection();return}el.classList.add("selected-for-action");state.selectedElement=el;state.selectedText=text;selectionBar.classList.add("show")}
 function clearSelection(){if(state.selectedElement){state.selectedElement.classList.remove("selected-for-action");state.selectedElement=null}state.selectedText="";selectionBar.classList.remove("show")}
 function renderDuaa(){const c=document.getElementById("duaaSegments");c.innerHTML="";DUAA_SEGMENTS.forEach((seg,idx)=>{const el=document.createElement("div");el.className="segment-item";el.dataset.index=idx;el.textContent=seg.text;el.addEventListener("click",()=>{vibrate(12);state.duaa.activeIndex=idx;state.duaa.currentTime=seg.start;updateDuaaUI(true);handleSelectForShare(seg.text,el)});c.appendChild(el)})}
-function renderSharh(){const c=document.getElementById("sharhList");c.innerHTML="";SHARH_ITEMS.forEach(item=>{const el=document.createElement("article");el.className="sharh-block";const ref=document.createElement("div");ref.className="sharh-duaa-ref";ref.textContent=item.ref;const body=document.createElement("div");body.className="sharh-body";body.textContent=item.body;el.append(ref,body);el.addEventListener("click",()=>{vibrate(10);handleSelectForShare(item.ref+"\n\n"+item.body,el)});c.appendChild(el)})}
-function renderWasaya(){const c=document.getElementById("wasayaSegments");c.innerHTML="";WASAYA_SEGMENTS.forEach((w,idx)=>{const el=document.createElement("div");el.className="segment-item";el.dataset.index=idx;const h=document.createElement("span");h.className="segment-heading";h.textContent=w.title;el.append(h,document.createTextNode(w.text));el.addEventListener("click",()=>{vibrate(12);state.wasaya.activeIndex=idx;state.wasaya.currentTime=w.start;updateWasayaUI(true);handleSelectForShare(w.title+"\n"+w.text,el)});c.appendChild(el)})}
+const SHARH_LANGUAGE=[
+"«الدعاء» هو الطلب مع التضرع، و«المناجاة» حديث العبد مع ربّه. ترتيب المقاطع يقدّم الثناء والتعريف بصفات الله قبل عرض الحاجة.",
+"«الرحمة» إحسان وإفاضة خير، و«القوة» القدرة، و«الجبروت» العظمة والقهر، و«العزة» الامتناع والغلبة، و«السلطان» النفوذ والحجة.",
+"«الباقي» ضد الفاني، و«الأسماء» دالة على المعاني والصفات، و«أحاط» يفيد الشمول وعدم خروج شيء عن العلم.",
+"«النور» يستعمل للهداية والإظهار المعنوي، و«القدوس» المنزّه عن النقص، و«الأول والآخر» وصفان للكمال لا لبداية زمنية أو نهاية.",
+"«العِصَم» ما يُعتصم به ويُحتمى، و«النِّقَم» جمع نقمة، و«النِّعم» جمع نعمة. اختلاف الألفاظ يبيّن تنوع آثار الذنب.",
+"«أتقرّب» طلب القرب، و«الذكر» حضور المذكور في القلب واستحضاره باللسان، و«أُوزعني» ألهمني ووفقني، و«الشكر» إظهار أثر النعمة.",
+"«الفاقة» شدة الحاجة، و«الخضوع» الانقياد، و«التذلل» ترك الترفع، و«القناعة» الرضا بما قُسم مع بقاء السعي المشروع.",
+"«السلطان» القدرة النافذة، و«المكر» يرد في السياق بمعنى التدبير الخفي الذي لا يحيط العبد بعواقبه، و«الفرار» الانفلات والنجاة.",
+"«أقاله عثرته» أي تجاوز عن زلته ورفع أثرها، و«وقيته» حفظته، و«الثناء» المدح الحسن. تتجاور ألفاظ الستر والدفع والوقاية.",
+"«الأمل» رجاء ما يستقبل، و«الغرور» الخداع، و«الخيانة» ضد الأمانة، و«التفريط» التقصير وترك ما ينبغي فعله.",
+"«معتذراً» طالباً قبول العذر، و«نادماً» متحسراً على التقصير، و«مُنيباً» راجعاً، و«مُذعناً» منقاداً معترفاً.",
+"«ابتداء» أول الشيء، و«سالِف» ما مضى، و«البِرّ» الإحسان. استدعاء الماضي يذكّر بالنعم والرعاية المتقدمة.",
+"«فراقك» البعد عن القرب والرضوان، و«كرامتك» الإنعام والتشريف، و«الرجاء» انتظار الخير مع التعلق بفضل الله.",
+"«أضجّ» أرفع صوت الشكوى، و«المستصرخ» طالب الغوث، و«الولي» القريب الناصر والمتولي لأمر عباده بحسب السياق.",
+"«الصحيفة» سجل الأعمال، و«الجوارح» أعضاء الإنسان، و«السر» ما خفي. ألفاظ المقطع تجمع بين الخفاء والشهادة والإحصاء.",
+"«لهجاً» ملازماً للذكر، و«متيّماً» شديد التعلق، و«عثرتي» زلتي، و«زلّتي» خطئي. ألفاظ الخاتمة تطلب دوام الذكر وإصلاح العمل.",
+"«سابغ النعم» واسع الإنعام، و«دافع النقم» صارف الشدائد، و«المستوحشين» الذين يجدون الوحشة، و«لا يُعلَّم» الذي لا يخفى عليه شيء."
+];
+const SHARH_IRFANI=[
+"المسار الروحي يبدأ بمعرفة المنعِم قبل طلب النعمة؛ فيتأدب القلب بالثناء ثم يقرّ بفقره، فتكون المناجاة انتقالاً من المعرفة إلى التوبة والعمل.",
+"اجتماع الرجاء والخشية يربي القلب على التوازن: الرحمة تمنع القنوط، والقدرة تمنع الغرور، والافتقار يمنع توهّم الاستقلال.",
+"استحضار بقاء الله وإحاطة علمه يخفف التعلق بالمظاهر ويوقظ مراقبة السر والعلن، ويمنح التائب طمأنينة بأن ضعفه معلوم لله.",
+"النور هداية للقلب إلى الحق، والتقديس تنزيه لله عن النقص؛ فيتحول التوحيد من لفظ إلى رؤية تضبط تعلق الإنسان بما يفنى.",
+"الاعتراف بالذنب يفتح باب محاسبة النفس، لكنه لا يجيز اتهام كل مبتلى بأن بلاءه عقوبة؛ المقصود يقظة الضمير والرجوع والإصلاح.",
+"الذكر ليس حركة اللسان وحدها؛ بل حضور القلب الذي يظهر أثره في السلوك، والشكر يتحول إلى طاعة واستعمال النعمة في الخير.",
+"الفقر إلى الله يحرر القلب من الكبر، والقناعة تحميه من الحسد والتسخط، من دون أن تلغي السعي أو طلب الرزق الحلال.",
+"التسليم لسلطان الله يثمر تواضعاً ومراقبة، والاعتراف بالتقصير يقطع تبرير النفس ويهيئها لتوبة صادقة.",
+"تذكر الستر السابق يجمع الخوف بالرجاء؛ فيشكر العبد على اللطف ولا يجعل الستر ذريعة للعودة إلى الخطأ.",
+"كشف خداع النفس وطول الأمل يوقظ الإرادة؛ فالمعرفة الصادقة ينبغي أن تتحول إلى قرار عملي وعدم تأجيل الإصلاح.",
+"الإنابة رجوع بالقلب والعمل، لا مجرد اعتذار لفظي؛ وهي تجمع الندم وترك الخطأ ورد الحقوق والعزم على الاستقامة.",
+"تذكر الخلق والتربية والرزق يعمّق الشعور بالرعاية الإلهية، ويقوي الثقة بالرحمة مع تحمل مسؤولية الاختيار.",
+"المحبة لا تلغي الخوف من التقصير، والخوف لا يطفئ الرجاء؛ بل يصبح الشوق إلى القرب باعثاً على الطاعة والإخلاص.",
+"الشكوى هنا تضرع لا اعتراض؛ يضع العبد ضعفه بين يدي الله، ويجمع بين الخشية وحسن الظن والرجاء في الرحمة.",
+"استحضار علم الله وكتابة الأعمال يربي على إخلاص السريرة، مع عدم اليأس من الستر والمغفرة وإمكان إصلاح ما مضى.",
+"ثمرة الذكر أن يصير حضور الله موجهاً للأوقات والأعمال، وأن تقترن المحبة بالثبات والإخلاص وخدمة الخير.",
+"تختم المناجاة بالتفويض والرجاء والصلاة على محمد وآله؛ فيخرج القارئ بعزم على دوام التوبة والذكر وحسن العمل."
+];
+function renderSharh(){const c=document.getElementById("sharhList");c.innerHTML="";SHARH_ITEMS.forEach((item,index)=>{const el=document.createElement("article");el.className="sharh-block";const ref=document.createElement("div");ref.className="sharh-duaa-ref";ref.textContent=item.ref;const intro=document.createElement("p");intro.className="sharh-body";intro.textContent="قراءة تعليمية منظّمة إلى ثلاثة جوانب، مستندة إلى موضوعات كتاب السيد عبد الأعلى السبزواري، وليست نقلاً حرفياً عن عباراته.";const sections=[["الجانب اللغوي",SHARH_LANGUAGE[index]],["الجانب العرفاني",SHARH_IRFANI[index]],["الجانب الموضوعي",item.body]];el.append(ref,intro);sections.forEach(([heading,content])=>{const box=document.createElement("section");box.className="sharh-aspect";const title=document.createElement("h4");title.textContent=heading;const p=document.createElement("p");p.textContent=content;box.append(title,p);el.appendChild(box)});el.addEventListener("click",()=>{vibrate(10);handleSelectForShare(item.ref+"\\n\\n"+sections.map(x=>x[0]+"\\n"+x[1]).join("\\n\\n"),el)});c.appendChild(el)})}function renderWasaya(){const c=document.getElementById("wasayaSegments");c.innerHTML="";WASAYA_SEGMENTS.forEach((w,idx)=>{const el=document.createElement("div");el.className="segment-item";el.dataset.index=idx;const h=document.createElement("span");h.className="segment-heading";h.textContent=w.title;el.append(h,document.createTextNode(w.text));el.addEventListener("click",()=>{vibrate(12);state.wasaya.activeIndex=idx;state.wasaya.currentTime=w.start;updateWasayaUI(true);handleSelectForShare(w.title+"\n"+w.text,el)});c.appendChild(el)})}
 function renderKumayl(){const c=document.getElementById("kumaylList");c.innerHTML="";KUMAYL_SECTIONS.forEach(sec=>{const el=document.createElement("article");el.className="bio-section";const h=document.createElement("h3");h.className="bio-title";h.textContent=sec.title;const p=document.createElement("p");p.className="bio-text";p.textContent=sec.text;el.append(h,p);el.addEventListener("click",()=>{vibrate(10);handleSelectForShare(sec.title+"\n\n"+sec.text,el)});c.appendChild(el)})}
 function openScreen(id){vibrate(14);clearSelection();document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));const t=document.getElementById(id);if(t){t.classList.add("active");document.querySelectorAll(".scroll-area").forEach(a=>a.scrollTop=0)}}
 document.querySelectorAll(".home-card").forEach(b=>b.addEventListener("click",()=>openScreen(b.dataset.target)));
