@@ -173,6 +173,21 @@ html,body{width:100%;height:100%;height:100dvh;min-height:0;overflow:hidden}
 }
 @media(max-width:360px){.settings-menu-card{font-size:12px;gap:6px;padding:8px 6px}.settings-menu-number{width:23px;height:23px;flex-basis:23px}}
 
+
+/* Final settings layout: one vertical column, six fixed cards, never scroll */
+.settings-home-menu{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:repeat(6,minmax(0,1fr))!important;gap:7px!important;}
+.settings-menu-card{min-height:0!important;padding:8px 12px!important;font-size:14px!important;}
+.settings-subpage,.settings-pages,.settings-page-content{overflow:hidden!important;}
+.settings-subpage .settings-page-content{gap:6px!important;}
+.settings-subpage .qari-select,.settings-subpage .speed-select{padding:6px 9px!important;margin-bottom:4px!important;font-size:12px!important;min-height:34px;}
+.settings-subpage .reader-downloads{gap:5px!important;margin:5px 0!important;}
+.settings-subpage .reader-row{min-height:43px!important;padding:5px 8px!important;grid-template-columns:34px minmax(0,1fr) auto!important;}
+.settings-subpage .reader-avatar{width:32px!important;height:32px!important;}
+.settings-subpage .reader-download-btn{min-height:30px!important;padding:4px 7px!important;}
+.settings-subpage .toggle-row{padding:6px 9px!important;margin-bottom:4px!important;}
+.settings-subpage .settings-hint{padding:5px 8px!important;font-size:10px!important;line-height:1.45!important;}
+.settings-subpage .about-box{padding:8px!important;font-size:12px!important;line-height:1.55!important;}
+@media(max-height:560px){.settings-menu-card{padding:5px 9px!important;font-size:12px!important}.settings-menu-number{width:22px;height:22px;flex-basis:22px}.settings-home-menu{gap:5px!important}.settings-subpage .reader-info small{display:none}.settings-subpage .reader-row{min-height:37px!important}.settings-subpage .setting-group-title{font-size:11px!important}}
 </style>
 </head>
 <body>
@@ -223,12 +238,12 @@ html,body{width:100%;height:100%;height:100dvh;min-height:0;overflow:hidden}
 <button class="settings-menu-card" type="button" data-settings-page="aboutPanel"><span class="settings-menu-number">6</span><span>حول التطبيق والمحتوى</span><span class="settings-menu-arrow">‹</span></button></div><div class="settings-pages" id="settingsPages"><section class="settings-subpage" id="settingsPage-audioPanel" hidden><div class="settings-page-content"><div><p class="setting-group-title">القارئ والتمرير التلقائي</p>
 <select class="qari-select" id="qariSelect"><option value="الشيخ شبر معله">القارئ: الشيخ شبر معله</option><option value="الحاج باسم الكربلائي">القارئ: الحاج باسم الكربلائي</option><option value="أبا ذر الحلواجي">القارئ: أبا ذر الحلواجي</option></select>
 <div class="reader-downloads" aria-label="قائمة القراء">
-<article class="reader-row"><div class="reader-avatar">ش م</div><div class="reader-info"><strong>الشيخ شبر معله</strong><span>قارئ دعاء كميل</span><small>التحميل من المصدر الخارجي</small></div><a class="reader-download-btn" href="https://www.dorar-aliraq.net/mp3/download-mp3/56599" aria-label="تحميل الشيخ شبر معله">تحميل <span>↓</span></a></article>
+<article class="reader-row"><div class="reader-avatar">ش م</div><div class="reader-info"><strong>الشيخ شبر معله</strong><span>قارئ دعاء كميل</span><small>يفتح التحميل داخل التطبيق</small></div><a class="reader-download-btn" href="https://www.dorar-aliraq.net/mp3/download-mp3/56599" aria-label="تحميل الشيخ شبر معله">تحميل <span>↓</span></a></article>
 <article class="reader-row"><div class="reader-avatar">ب ك</div><div class="reader-info"><strong>الحاج باسم الكربلائي</strong><span>رادود إسلامي</span><small>التحميل من المصدر الخارجي</small></div><a class="reader-download-btn" href="https://www.dorar-aliraq.net/mp3/دعاء-كميل-باسم-الكربلائي" aria-label="تحميل الحاج باسم الكربلائي">تحميل <span>↓</span></a></article>
 <article class="reader-row"><div class="reader-avatar">أ ح</div><div class="reader-info"><strong>أبو ذر الحلواجي</strong><span>قارئ دعاء كميل</span><small>التحميل من المصدر الخارجي</small></div><a class="reader-download-btn" href="https://www.dorar-aliraq.net/mp3/دعاء-كميل-بن-زياد-ابو-ذر-الحلواجي" aria-label="تحميل أبي ذر الحلواجي">تحميل <span>↓</span></a></article>
 </div>
 <p class="settings-hint">يمكن إضافة قرّاء آخرين لاحقاً. حجم الملف ونسبة التحميل يعرضهما مصدر الملف عند فتح صفحة التحميل؛ لا يعرض التطبيق نسبة وهمية لملف لم يبدأ تنزيله.</p>
-<p class="settings-hint">القائمة قابلة لإضافة قرّاء آخرين مستقبلاً. أزرار التحميل تفتح صفحة الملف لدى المصدر الخارجي.</p>
+<p class="settings-hint">عند الضغط على تحميل تفتح صفحة المصدر داخل التطبيق، ويمكن بدء تنزيل الملف من هناك دون مغادرة التطبيق.</p>
 <div class="toggle-row"><div><div class="toggle-label">التمرير التلقائي</div><div class="toggle-sub">تحريك النص تلقائيًا مع القراءة أو الاستماع</div></div><label class="switch"><input type="checkbox" id="autoScrollToggle" checked><span class="slider-track"></span></label></div>
 <select class="speed-select" id="scrollSpeedSelect"><option value="0.7">سرعة التمرير: هادئة</option><option value="1" selected>سرعة التمرير: متوسطة</option><option value="1.45">سرعة التمرير: سريعة</option></select></div></div></section>
 <section class="settings-subpage" id="settingsPage-palettePanel" hidden><div class="settings-page-content"><div class="palette-grid" id="paletteGrid"></div></div></section>
@@ -242,7 +257,7 @@ html,body{width:100%;height:100%;height:100dvh;min-height:0;overflow:hidden}
 </div></div></section>
 <section class="settings-subpage" id="settingsPage-aboutPanel" hidden><div class="settings-page-content"><div><p class="setting-group-title">حول التطبيق</p><div class="about-box">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
 أُهْدِي هَذَا الْجُهْدَ إِلَى سَيِّدِي أَمِيرِ الْمُؤْمِنِينَ عَلِيٍّ عَلَيْهِ السَّلَامُ، وَإِلَى كُمَيْلٍ النَّخَعِيِّ الَّذِي خُلِّدَ ذِكْرُهُ بِهَذَا الدُّعَاءِ، وَإِلَى أَرْوَاحِ كُلِّ مَنْ قَضَى نَحْبَهُ عَلَى وِلَايَةِ عَلِيٍّ عَلَيْهِ السَّلَامُ، وَإِلَى كُلِّ مَنْ يَفْتَحُ هَذَا التَّطْبِيقَ، وَإِلَى رُوحِ وَالِدِي الْعَزِيزِ الَّذِي يَبْقَى أَثَرُهُ حَاضِرًا فِي كُلِّ خُطْوَةٍ. لَا تَنْسَوْنَا مِنْ صَالِحِ دُعَائِكُمْ.
-(كامل الكميتي)
+كامل الكميتي
 8/12/2026</div></div>
 </div></section></div></div>
 </div></div>
@@ -305,7 +320,44 @@ const SHARH_IRFANI=[
 "ثمرة الذكر أن يصير حضور الله موجهاً للأوقات والأعمال، وأن تقترن المحبة بالثبات والإخلاص وخدمة الخير.",
 "تختم المناجاة بالتفويض والرجاء والصلاة على محمد وآله؛ فيخرج القارئ بعزم على دوام التوبة والذكر وحسن العمل."
 ,"المدخل يدعو القارئ إلى التمهل؛ فالمعرفة الروحية لا تحصل بترديد المصطلحات بل بفهمها وربطها بتزكية النفس.","التأمل في مراتب الوجود يخفف وهم الاستقلال، ويعلّم الإنسان أن وجوده وقدرته وعلمه عطايا لا ملك ذاتي مطلق.","الرحمة العامة تبعث الشكر، والخاصة تبعث طلب الهداية؛ فيجتمع الامتنان مع السعي إلى الاستقامة.","فهم الرزق بهذا الاتساع يحرر القلب من اختزال النعمة في المال، ويدفع إلى طلب العلم والصحة والصحبة الصالحة والتوفيق.","تهذيب الحواس والخواطر يحفظ القلب؛ فالمعرفة لا تنفصل عن مسؤولية ما نسمع ونرى ونختار.","العقل أداة تمييز وتدبير؛ وتزكيته تكون بالعلم والتثبت وعدم اتباع الهوى عند اتخاذ القرار.","هذه العوالم إطار اصطلاحي للتأمل في مراتب الخلق؛ وثمرته التواضع أمام سعة القدرة الإلهية لا الانشغال بادعاء معرفة الغيب.","تنزيه الله عن الجسم والحدود يحمي التوحيد من التشبيه، ويجعل الدعاء قائماً على التعظيم الصحيح.","التفكر في غير المحسوس يذكر الإنسان بحدود أدواته، ويحثه على التواضع وعدم الجزم بما لم يقم عليه دليل.","معرفة الأسماء الحسنى ينبغي أن تتحول إلى أخلاق: من عرف الرحمة رحم، ومن عرف العدل أنصف، ومن عرف العلم راقب قوله وعمله.","ضبط الأسماء يمنع القول على الله بغير علم؛ وهو أدب من آداب الدعاء والتوحيد.","استحضار العلم الإلهي يربي على الصدق في الخلوة، ويمنح القلب أماناً من الشعور بأنه متروك أو مجهول الحال.","النور المعنوي يرمز إلى انكشاف الطريق؛ فالهداية تظهر في اختيار الحق حتى عندما يكون أصعب من الهوى.","الحياة الروحية تنمو بالعلم والعمل، والموت الاختياري هنا تهذيب للنزوات لا إيذاء للجسد أو إهمال لحقوقه.","التوبة تجمع الخوف والرجاء؛ فلا تهوين للذنب ولا يأس من الإصلاح، ولا إصدار أحكام على مصائر الناس.","المحاسبة تحفز إصلاح السلوك، لكن التواضع يقتضي عدم تفسير مصائب الآخرين على أنها عقوبة مؤكدة.","التفريق بين الألفاظ يجعل الاعتراف أكثر صدقاً، ويعين على تحمل المسؤولية بحسب حقيقة الفعل.","الذكر الحي يجعل القلب حاضراً ويضبط التصرف؛ فإذا انفصل عن الخلق والعمل فقد نقص أثره.","الرجاء بالشفاعة يقترن بالتوبة والعمل والعدل، ولا يصح أن يتحول إلى اتكال أو تبرير للظلم.","تمييز الخواطر يحتاج إلى علم وتثبت؛ فلا يتبع الإنسان كل ما يخطر بباله، ولا يسيء الظن بنفسه لمجرد خاطر عابر.","ترقي الإيمان يظهر في الثبات والرحمة والصدق، لا في كثرة الادعاء أو احتقار من يختلف في مستوى المعرفة.","تذكر الحشر يوقظ الضمير ويجعل العدل ورد الحقوق أمراً عاجلاً لا مؤجلاً.","التضرع والبكاء قد يلينان القلب، لكن علامتهما الأهم أن يخرجا الإنسان من القسوة إلى الرحمة والإصلاح.","الولاية الصادقة تظهر في اتباع الحق وخدمة الناس، والإيمان يزداد رسوخاً بالعلم والعمل وحسن الخلق.","المباحث العقدية لا تبرر تكفير الناس أو تصنيفهم بغير علم؛ ثمرتها معرفة التوحيد ومحاسبة النفس.","تذكر الموت يحرر من التسويف، والإيمان بالغيب يعلّم التواضع أمام ما لا يحيط به العقل البشري.","التأمل في صفات الكمال يورث التعظيم والمحبة، ويذكّر بأن كل كمال في المخلوق محدود ومفتقر."];
-function renderSharh(){const c=document.getElementById("sharhList");c.innerHTML="";SHARH_ITEMS.forEach((item,index)=>{const el=document.createElement("article");el.className="sharh-block";const ref=document.createElement("div");ref.className="sharh-duaa-ref";ref.textContent=item.ref;const intro=document.createElement("p");intro.className="sharh-body";intro.textContent="شرح تحليلي بصياغة أصلية، مستند إلى عنوان المبحث ومحاوره في الكتاب، وليس نقلاً حرفياً عن المؤلف.";const sections=[["الجانب اللغوي",SHARH_LANGUAGE[index]],["الجانب العرفاني",SHARH_IRFANI[index]],["الجانب الموضوعي",item.body]];el.append(ref,intro);sections.forEach(([heading,content])=>{const box=document.createElement("section");box.className="sharh-aspect";const title=document.createElement("h4");title.textContent=heading;const p=document.createElement("p");p.textContent=content;box.append(title,p);el.appendChild(box)});el.addEventListener("click",()=>{vibrate(10);handleSelectForShare(item.ref+"\n\n"+sections.map(x=>x[0]+"\n"+x[1]).join("\n\n"),el)});c.appendChild(el)})}function renderWasaya(){const c=document.getElementById("wasayaSegments");c.innerHTML="";WASAYA_SEGMENTS.forEach((w,idx)=>{const el=document.createElement("div");el.className="segment-item";el.dataset.index=idx;const h=document.createElement("span");h.className="segment-heading";h.textContent=w.title;el.append(h,document.createTextNode(w.text));el.addEventListener("click",()=>{vibrate(12);state.wasaya.activeIndex=idx;state.wasaya.currentTime=w.start;updateWasayaUI(true);handleSelectForShare(w.title+"\n"+w.text,el)});c.appendChild(el)})}
+const SHARH_SEGMENT_MAP=[1,4,5,6,7,8,9,10,11,12,13,14,12,13,13,13,13,12,14,15,15,16,16];
+function renderSharh(){
+  const c=document.getElementById("sharhList");
+  c.innerHTML="";
+  DUAA_SEGMENTS.forEach((segment,index)=>{
+    const sourceIndex=SHARH_SEGMENT_MAP[index]??16;
+    const item=SHARH_ITEMS[sourceIndex];
+    const el=document.createElement("article");
+    el.className="sharh-block";
+    const ref=document.createElement("div");
+    ref.className="sharh-duaa-ref";
+    ref.textContent=segment.text;
+    const intro=document.createElement("p");
+    intro.className="sharh-body";
+    intro.textContent="شرح تحليلي مستقل للمقطع، مرتب في ثلاثة جوانب لفهم ألفاظ الدعاء ومعانيه ومقاصده.";
+    const sections=[
+      ["الجانب اللغوي",SHARH_LANGUAGE[sourceIndex]],
+      ["الجانب العرفاني",SHARH_IRFANI[sourceIndex]],
+      ["الجانب الموضوعي",item.body]
+    ];
+    el.append(ref,intro);
+    sections.forEach(([heading,content])=>{
+      const box=document.createElement("section");
+      box.className="sharh-aspect";
+      const title=document.createElement("h4");
+      title.textContent=heading;
+      const p=document.createElement("p");
+      p.textContent=content;
+      box.append(title,p);
+      el.appendChild(box);
+    });
+    el.addEventListener("click",()=>{
+      vibrate(10);
+      handleSelectForShare(segment.text+"\n\n"+sections.map(x=>x[0]+"\n"+x[1]).join("\n\n"),el);
+    });
+    c.appendChild(el);
+  });
+}function renderWasaya(){const c=document.getElementById("wasayaSegments");c.innerHTML="";WASAYA_SEGMENTS.forEach((w,idx)=>{const el=document.createElement("div");el.className="segment-item";el.dataset.index=idx;const h=document.createElement("span");h.className="segment-heading";h.textContent=w.title;el.append(h,document.createTextNode(w.text));el.addEventListener("click",()=>{vibrate(12);state.wasaya.activeIndex=idx;state.wasaya.currentTime=w.start;updateWasayaUI(true);handleSelectForShare(w.title+"\n"+w.text,el)});c.appendChild(el)})}
 function renderKumayl(){const c=document.getElementById("kumaylList");c.innerHTML="";KUMAYL_SECTIONS.forEach(sec=>{const el=document.createElement("article");el.className="bio-section";const h=document.createElement("h3");h.className="bio-title";h.textContent=sec.title;const p=document.createElement("p");p.className="bio-text";p.textContent=sec.text;el.append(h,p);el.addEventListener("click",()=>{vibrate(10);handleSelectForShare(sec.title+"\n\n"+sec.text,el)});c.appendChild(el)})}
 function openScreen(id){vibrate(14);clearSelection();document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));const t=document.getElementById(id);if(t){t.classList.add("active");document.querySelectorAll(".scroll-area").forEach(a=>a.scrollTop=0)}}
 document.querySelectorAll(".home-card").forEach(b=>b.addEventListener("click",()=>openScreen(b.dataset.target)));
@@ -366,16 +418,24 @@ document.querySelectorAll(".settings-menu-card").forEach(btn=>{
 });
 settingsBackBtn.addEventListener("click",()=>{vibrate(12);showSettingsHome()});
 showSettingsHome();
-document.querySelectorAll(".reader-download-btn,.book-source-link").forEach(link=>{
+document.querySelectorAll(".reader-download-btn").forEach(link=>{
   link.addEventListener("click",event=>{
     event.preventDefault();
     vibrate(12);
     const target=link.href;
-    if(window.ExternalLinks && typeof window.ExternalLinks.postMessage==="function"){
-      window.ExternalLinks.postMessage(target);
+    if(window.ReaderDownloads && typeof window.ReaderDownloads.postMessage==="function"){
+      window.ReaderDownloads.postMessage(target);
     }else{
       window.open(target,"_blank","noopener");
     }
+  });
+});
+document.querySelectorAll(".book-source-link").forEach(link=>{
+  link.addEventListener("click",event=>{
+    event.preventDefault();
+    vibrate(12);
+    if(window.ExternalLinks && typeof window.ExternalLinks.postMessage==="function") window.ExternalLinks.postMessage(link.href);
+    else window.open(link.href,"_blank","noopener");
   });
 });
 document.querySelectorAll(".home-card").forEach(card=>{
