@@ -37,7 +37,7 @@ jobs:
           cp lib/main.dart build_app/lib/main.dart
           mkdir -p build_app/assets/web
           cp assets/web/index.html build_app/assets/web/index.html
-          cp assets/web/Dua_Kumayl_Imam_Ali_Shrine_Icon.png build_app/assets/web/Dua_Kumayl_Imam_Ali_Shrine_Icon.png
+          cp assets/Dua_Kumayl_Imam_Ali_Shrine_Icon.png build_app/assets/web/Dua_Kumayl_Imam_Ali_Shrine_Icon.png
           python3 - <<'PY'
           from pathlib import Path
 
