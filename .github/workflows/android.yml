@@ -77,7 +77,7 @@ jobs:
               raise SystemExit("Generated MainActivity.kt was not found")
           activity = candidates[0]
           original = activity.read_text()
-          match = re.search(r"^package\\s+([\\w.]+)", original, re.M)
+          match = re.search(r"^package\s+([\w.]+)", original, re.M)
           if not match:
               raise SystemExit("Could not determine generated Kotlin package")
           package_name = match.group(1)
