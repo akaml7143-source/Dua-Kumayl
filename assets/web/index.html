@@ -131,6 +131,48 @@ html,body{width:100%;height:100%;height:100dvh;min-height:0;overflow:hidden}
 .sheet-body{display:block;flex:1 1 0%;height:0;min-height:0;max-height:none;overflow-y:scroll!important;overflow-x:hidden!important;overscroll-behavior-y:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y;padding:18px 20px calc(30px + env(safe-area-inset-bottom));}
 .settings-accordion{flex:0 0 auto;margin-bottom:12px}
 @supports not (height:100dvh){.settings-sheet{height:88vh}}
+
+/* Settings: fixed home menu with dedicated no-scroll subpages */
+.settings-backdrop{align-items:center;justify-content:center;overflow:hidden;padding:env(safe-area-inset-top) 10px env(safe-area-inset-bottom)}
+.settings-sheet{width:min(100%,560px);height:min(760px,calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 16px));max-height:none;min-height:0;border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
+.sheet-header{flex:0 0 auto;min-height:62px;padding:10px 16px}
+.sheet-heading-wrap{display:flex;align-items:center;gap:10px;min-width:0}
+.sheet-title{font-size:17px}
+.settings-back-btn{width:36px;height:36px;font-size:20px}
+.sheet-body{flex:1 1 auto;min-height:0;height:auto;max-height:none;overflow:hidden!important;padding:14px 14px calc(14px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:0}
+.settings-home-menu{width:100%;height:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));gap:10px;overflow:hidden}
+.settings-menu-card{min-width:0;min-height:0;display:flex;align-items:center;gap:9px;padding:12px 10px;border:1px solid var(--border);border-radius:15px;background:var(--surface);color:var(--text);font:700 14px 'Noto Naskh Arabic',sans-serif;text-align:right;cursor:pointer}
+.settings-menu-card:active{transform:scale(.98);background:var(--accent-soft);border-color:var(--accent-border)}
+.settings-menu-number{width:27px;height:27px;flex:0 0 27px;border-radius:9px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent);font-size:12px}
+.settings-menu-arrow{margin-right:auto;color:var(--accent);font-size:23px;line-height:1}
+.settings-pages{width:100%;height:100%;min-height:0;overflow:hidden}
+.settings-subpage{width:100%;height:100%;min-height:0;overflow:hidden}
+.settings-page-content{width:100%;height:100%;overflow:hidden;display:flex;flex-direction:column;gap:12px}
+.settings-subpage [hidden],[hidden]{display:none!important}
+.settings-subpage .setting-group-title{margin:0 0 8px;font-size:13px}
+.settings-subpage .settings-hint{padding:7px 10px;font-size:11px;line-height:1.55}
+.settings-subpage .reader-downloads{grid-template-columns:1fr;gap:6px;margin:6px 0}
+.settings-subpage .reader-row{grid-template-columns:38px minmax(0,1fr) auto;gap:8px;padding:7px 9px;border-radius:11px}
+.settings-subpage .reader-avatar{width:36px;height:36px;font-size:11px}
+.settings-subpage .reader-info strong{font-size:12px}
+.settings-subpage .reader-info span{font-size:10px}
+.settings-subpage .reader-info small{font-size:9px}
+.settings-subpage .reader-download-btn{min-width:66px;min-height:32px;padding:5px 8px;font-size:11px}
+.settings-subpage .toggle-row{padding:9px 11px;margin-bottom:6px}
+.settings-subpage .palette-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.settings-subpage .palette-chip{padding:9px;font-size:12px}
+.settings-subpage .font-choices{grid-template-columns:repeat(3,minmax(0,1fr))}
+.settings-subpage .about-box{font-size:13px;line-height:1.75;padding:12px}
+@media(max-height:650px){
+ .settings-sheet{height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 10px)}
+ .sheet-header{min-height:52px;padding:7px 12px}
+ .sheet-body{padding:9px 10px}
+ .settings-home-menu{gap:7px}
+ .settings-menu-card{padding:8px;font-size:12px}
+ .settings-subpage .reader-row{padding:5px 7px}
+}
+@media(max-width:360px){.settings-menu-card{font-size:12px;gap:6px;padding:8px 6px}.settings-menu-number{width:23px;height:23px;flex-basis:23px}}
+
 </style>
 </head>
 <body>
@@ -172,9 +214,13 @@ html,body{width:100%;height:100%;height:100dvh;min-height:0;overflow:hidden}
 </section>
 
 <div class="settings-backdrop" id="settingsBackdrop"><div class="settings-sheet" role="dialog" aria-modal="true" aria-label="الإعدادات">
-<div class="sheet-header"><h3 class="sheet-title">الإعدادات</h3><button class="icon-btn" id="closeSettingsBtn">✕</button></div>
-<div class="sheet-body">
-<div class="settings-accordion"><button class="settings-accordion-trigger" type="button" data-panel="audioPanel" aria-expanded="false"><span>تحميل الصوت والقراء</span><span class="accordion-chevron">⌄</span></button><div class="settings-accordion-panel" id="audioPanel" hidden><div><p class="setting-group-title">القارئ والتمرير التلقائي</p>
+<div class="sheet-header"><div class="sheet-heading-wrap"><button class="icon-btn settings-back-btn" id="settingsBackBtn" type="button" aria-label="رجوع" hidden>→</button><h3 class="sheet-title" id="settingsTitle">الإعدادات</h3></div><button class="icon-btn" id="closeSettingsBtn">✕</button></div>
+<div class="sheet-body"><div class="settings-home-menu" id="settingsHomeMenu"><button class="settings-menu-card" type="button" data-settings-page="audioPanel"><span class="settings-menu-number">1</span><span>تحميل الصوت والقراء</span><span class="settings-menu-arrow">‹</span></button>
+<button class="settings-menu-card" type="button" data-settings-page="palettePanel"><span class="settings-menu-number">2</span><span>تغيير لون التطبيق</span><span class="settings-menu-arrow">‹</span></button>
+<button class="settings-menu-card" type="button" data-settings-page="fontPanel"><span class="settings-menu-number">3</span><span>تغيير الخط</span><span class="settings-menu-arrow">‹</span></button>
+<button class="settings-menu-card" type="button" data-settings-page="fontSizePanel"><span class="settings-menu-number">4</span><span>حجم الخط</span><span class="settings-menu-arrow">‹</span></button>
+<button class="settings-menu-card" type="button" data-settings-page="comfortPanel"><span class="settings-menu-number">5</span><span>راحة القراءة والتفاعل</span><span class="settings-menu-arrow">‹</span></button>
+<button class="settings-menu-card" type="button" data-settings-page="aboutPanel"><span class="settings-menu-number">6</span><span>حول التطبيق والمحتوى</span><span class="settings-menu-arrow">‹</span></button></div><div class="settings-pages" id="settingsPages"><section class="settings-subpage" id="settingsPage-audioPanel" hidden><div class="settings-page-content"><div><p class="setting-group-title">القارئ والتمرير التلقائي</p>
 <select class="qari-select" id="qariSelect"><option value="الشيخ شبر معله">القارئ: الشيخ شبر معله</option><option value="الحاج باسم الكربلائي">القارئ: الحاج باسم الكربلائي</option><option value="أبا ذر الحلواجي">القارئ: أبا ذر الحلواجي</option></select>
 <div class="reader-downloads" aria-label="قائمة القراء">
 <article class="reader-row"><div class="reader-avatar">ش م</div><div class="reader-info"><strong>الشيخ شبر معله</strong><span>قارئ دعاء كميل</span><small>التحميل من المصدر الخارجي</small></div><a class="reader-download-btn" href="https://www.dorar-aliraq.net/mp3/download-mp3/56599" aria-label="تحميل الشيخ شبر معله">تحميل <span>↓</span></a></article>
@@ -184,34 +230,21 @@ html,body{width:100%;height:100%;height:100dvh;min-height:0;overflow:hidden}
 <p class="settings-hint">يمكن إضافة قرّاء آخرين لاحقاً. حجم الملف ونسبة التحميل يعرضهما مصدر الملف عند فتح صفحة التحميل؛ لا يعرض التطبيق نسبة وهمية لملف لم يبدأ تنزيله.</p>
 <p class="settings-hint">القائمة قابلة لإضافة قرّاء آخرين مستقبلاً. أزرار التحميل تفتح صفحة الملف لدى المصدر الخارجي.</p>
 <div class="toggle-row"><div><div class="toggle-label">التمرير التلقائي</div><div class="toggle-sub">تحريك النص تلقائيًا مع القراءة أو الاستماع</div></div><label class="switch"><input type="checkbox" id="autoScrollToggle" checked><span class="slider-track"></span></label></div>
-<select class="speed-select" id="scrollSpeedSelect"><option value="0.7">سرعة التمرير: هادئة</option><option value="1" selected>سرعة التمرير: متوسطة</option><option value="1.45">سرعة التمرير: سريعة</option></select></div></div></div>
-
-<div class="settings-accordion">
-<button class="settings-accordion-trigger" type="button" data-panel="palettePanel" aria-expanded="false"><span>تغيير لون التطبيق</span><span class="accordion-chevron">⌄</span></button>
-<div class="settings-accordion-panel" id="palettePanel" hidden><div class="palette-grid" id="paletteGrid"></div></div>
-</div>
-
-<div class="settings-accordion">
-<button class="settings-accordion-trigger" type="button" data-panel="fontPanel" aria-expanded="false"><span>تغيير الخط</span><span class="accordion-chevron">⌄</span></button>
-<div class="settings-accordion-panel" id="fontPanel" hidden><div class="font-choices">
+<select class="speed-select" id="scrollSpeedSelect"><option value="0.7">سرعة التمرير: هادئة</option><option value="1" selected>سرعة التمرير: متوسطة</option><option value="1.45">سرعة التمرير: سريعة</option></select></div></div></section>
+<section class="settings-subpage" id="settingsPage-palettePanel" hidden><div class="settings-page-content"><div class="palette-grid" id="paletteGrid"></div></div></section>
+<section class="settings-subpage" id="settingsPage-fontPanel" hidden><div class="settings-page-content"><div class="font-choices">
 <button class="font-btn active" data-font="'Noto Naskh Arabic', serif" data-font-name="خط النسخ">خط النسخ</button><button class="font-btn" data-font="'Reem Kufi', sans-serif" data-font-name="ريم كوفي">ريم كوفي</button><button class="font-btn" data-font="'Aref Ruqaa', serif" data-font-name="خط الرقعة">خط الرقعة</button>
-</div></div>
-</div>
-
-<div class="settings-accordion"><button class="settings-accordion-trigger" type="button" data-panel="fontSizePanel" aria-expanded="false"><span>حجم الخط</span><span class="accordion-chevron">⌄</span></button><div class="settings-accordion-panel" id="fontSizePanel" hidden><div><p class="setting-group-title">حجم الخط</p><div class="size-controls"><button class="size-btn" id="fontDecreaseBtn">−</button><span id="fontSizeValue">22 px</span><button class="size-btn" id="fontIncreaseBtn">＋</button></div></div></div></div>
-
-<div class="settings-accordion"><button class="settings-accordion-trigger" type="button" data-panel="comfortPanel" aria-expanded="false"><span>راحة القراءة والتفاعل</span><span class="accordion-chevron">⌄</span></button><div class="settings-accordion-panel" id="comfortPanel" hidden><div><p class="setting-group-title">راحة القراءة والتفاعل</p>
+</div></div></section>
+<section class="settings-subpage" id="settingsPage-fontSizePanel" hidden><div class="settings-page-content"><div><p class="setting-group-title">حجم الخط</p><div class="size-controls"><button class="size-btn" id="fontDecreaseBtn">−</button><span id="fontSizeValue">22 px</span><button class="size-btn" id="fontIncreaseBtn">＋</button></div></div></div></section>
+<section class="settings-subpage" id="settingsPage-comfortPanel" hidden><div class="settings-page-content"><div><p class="setting-group-title">راحة القراءة والتفاعل</p>
 <div class="toggle-row"><div><div class="toggle-label">منع انطفاء الشاشة</div><div class="toggle-sub">إبقاء الشاشة مضاءة أثناء المطالعة والقراءة</div></div><label class="switch"><input type="checkbox" id="keepAwakeToggle" checked><span class="slider-track"></span></label></div>
 <div class="toggle-row"><div><div class="toggle-label">الاهتزاز اللمسي</div><div class="toggle-sub">استجابة لمسية خفيفة عند النقر والتنقل</div></div><label class="switch"><input type="checkbox" id="hapticToggle" checked><span class="slider-track"></span></label></div>
-</div></div></div>
-
-
-<div class="settings-accordion"><button class="settings-accordion-trigger" type="button" data-panel="aboutPanel" aria-expanded="false"><span>حول التطبيق والمحتوى</span><span class="accordion-chevron">⌄</span></button><div class="settings-accordion-panel" id="aboutPanel" hidden><div><p class="setting-group-title">حول التطبيق</p><div class="about-box">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
+</div></div></section>
+<section class="settings-subpage" id="settingsPage-aboutPanel" hidden><div class="settings-page-content"><div><p class="setting-group-title">حول التطبيق</p><div class="about-box">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
 أُهْدِي هَذَا الْجُهْدَ إِلَى سَيِّدِي أَمِيرِ الْمُؤْمِنِينَ عَلِيٍّ عَلَيْهِ السَّلَامُ، وَإِلَى كُمَيْلٍ النَّخَعِيِّ الَّذِي خُلِّدَ ذِكْرُهُ بِهَذَا الدُّعَاءِ، وَإِلَى أَرْوَاحِ كُلِّ مَنْ قَضَى نَحْبَهُ عَلَى وِلَايَةِ عَلِيٍّ عَلَيْهِ السَّلَامُ، وَإِلَى كُلِّ مَنْ يَفْتَحُ هَذَا التَّطْبِيقَ، وَإِلَى رُوحِ وَالِدِي الْعَزِيزِ الَّذِي يَبْقَى أَثَرُهُ حَاضِرًا فِي كُلِّ خُطْوَةٍ. لَا تَنْسَوْنَا مِنْ صَالِحِ دُعَائِكُمْ.
 (كامل الكميتي)
 8/12/2026</div></div>
-</div></div>
-</div></div>
+</div></section></div></div>
 </div></div>
 
 <script>
@@ -291,7 +324,7 @@ setInterval(()=>{if(state.duaa.playing){state.duaa.currentTime+=state.scrollSpee
 document.getElementById("clearSelectionBtn").addEventListener("click",clearSelection);
 document.getElementById("copySelectedBtn").addEventListener("click",async()=>{vibrate(14);const txt=window.getSelection()?.toString().trim()||state.selectedText;if(!txt)return;try{await navigator.clipboard.writeText(txt)}catch{const ta=document.createElement("textarea");ta.value=txt;document.body.appendChild(ta);ta.select();document.execCommand("copy");ta.remove()}showToast("تم نسخ النص");clearSelection()});
 document.getElementById("shareSelectedBtn").addEventListener("click",async()=>{vibrate(14);const txt=window.getSelection()?.toString().trim()||state.selectedText;if(!txt)return;if(navigator.share){try{await navigator.share({title:"دُعَاءُ كُمَيْل",text:txt})}catch{}}else{try{await navigator.clipboard.writeText(txt);showToast("تم نسخ النص للمشاركة")}catch{}}clearSelection()});
-function openSettings(){vibrate(14);clearSelection();settingsBackdrop.classList.add("open")}function closeSettings(){vibrate(12);settingsBackdrop.classList.remove("open")}
+function openSettings(){vibrate(14);clearSelection();showSettingsHome();settingsBackdrop.classList.add("open")}function closeSettings(){vibrate(12);settingsBackdrop.classList.remove("open")}
 document.getElementById("openSettingsHome").addEventListener("click",openSettings);document.querySelectorAll(".open-settings-btn").forEach(b=>b.addEventListener("click",openSettings));document.getElementById("closeSettingsBtn").addEventListener("click",closeSettings);settingsBackdrop.addEventListener("click",e=>{if(e.target===settingsBackdrop)closeSettings()});
 function renderPalettes(){const grid=document.getElementById("paletteGrid");grid.innerHTML="";PALETTES.forEach(p=>{const b=document.createElement("button");b.className="palette-chip"+(state.paletteId===p.id?" active":"");const s=document.createElement("span");s.className="swatch";s.style.background=p.swatch;const t=document.createElement("span");t.textContent=p.name;b.append(s,t);b.addEventListener("click",()=>{vibrate(12);applyPalette(p.id)});grid.appendChild(b)})}
 function applyPalette(id){const p=PALETTES.find(x=>x.id===id)||PALETTES[0];state.paletteId=p.id;Object.entries(p.vars).forEach(([k,v])=>document.documentElement.style.setProperty(k,v));renderPalettes()}
@@ -305,17 +338,34 @@ let wakeLockSentinel=null;async function requestWakeLock(){if(!state.keepAwake)r
 document.getElementById("keepAwakeToggle").addEventListener("change",async e=>{state.keepAwake=e.target.checked;if(state.keepAwake){await requestWakeLock();showToast("تم تفعيل منع انطفاء الشاشة")}else{if(wakeLockSentinel){try{await wakeLockSentinel.release()}catch{}wakeLockSentinel=null}showToast("تم إيقاف منع انطفاء الشاشة")}});
 document.getElementById("hapticToggle").addEventListener("change",e=>{state.haptic=e.target.checked;if(state.haptic)vibrate(18);showToast(state.haptic?"الاهتزاز اللمسي مفعّل":"الاهتزاز اللمسي متوقف")});
 
-document.querySelectorAll(".settings-accordion-trigger").forEach(btn=>{
+const settingsHomeMenu=document.getElementById("settingsHomeMenu");
+const settingsPages=document.getElementById("settingsPages");
+const settingsTitle=document.getElementById("settingsTitle");
+const settingsBackBtn=document.getElementById("settingsBackBtn");
+function showSettingsHome(){
+  settingsHomeMenu.hidden=false;
+  settingsPages.hidden=true;
+  settingsBackBtn.hidden=true;
+  settingsTitle.textContent="الإعدادات";
+  document.querySelectorAll(".settings-subpage").forEach(p=>p.hidden=true);
+}
+function showSettingsPage(id,title){
+  settingsHomeMenu.hidden=true;
+  settingsPages.hidden=false;
+  document.querySelectorAll(".settings-subpage").forEach(p=>p.hidden=true);
+  const page=document.getElementById("settingsPage-"+id);
+  if(page) page.hidden=false;
+  settingsBackBtn.hidden=false;
+  settingsTitle.textContent=title;
+}
+document.querySelectorAll(".settings-menu-card").forEach(btn=>{
   btn.addEventListener("click",()=>{
-    const panel=document.getElementById(btn.dataset.panel);
-    const shouldOpen=panel.hidden;
-    document.querySelectorAll(".settings-accordion-panel").forEach(p=>p.hidden=true);
-    document.querySelectorAll(".settings-accordion-trigger").forEach(t=>t.setAttribute("aria-expanded","false"));
-    panel.hidden=!shouldOpen;
-    btn.setAttribute("aria-expanded",String(shouldOpen));
+    showSettingsPage(btn.dataset.settingsPage,btn.innerText.replace(/[‹→]/g,"").replace(/^\\d+\\s*/,"").trim());
     vibrate(12);
   });
 });
+settingsBackBtn.addEventListener("click",()=>{vibrate(12);showSettingsHome()});
+showSettingsHome();
 document.querySelectorAll(".reader-download-btn,.book-source-link").forEach(link=>{
   link.addEventListener("click",event=>{
     event.preventDefault();
