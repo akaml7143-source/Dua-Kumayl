@@ -128,10 +128,11 @@ class _DuaKumaylScreenState extends State<DuaKumaylScreen> {
               break;
             }
           }
-          if (source == null || !mounted) return;
+          final selectedSource = source;
+          if (selectedSource == null || !mounted) return;
           Navigator.of(context).push(
             MaterialPageRoute<void>(
-              builder: (_) => ReaderAudioPage(source: source),
+              builder: (_) => ReaderAudioPage(source: selectedSource),
             ),
           );
         },
