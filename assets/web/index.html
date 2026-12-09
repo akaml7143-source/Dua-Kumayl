@@ -123,6 +123,14 @@ html,body{width:100%;height:100%;height:100dvh;min-height:0;overflow:hidden}
 }
 @supports not (height:100dvh){.settings-sheet{max-height:88vh}}
 
+
+/* Reliable settings scrolling on Android WebView and all screen sizes */
+.settings-backdrop{align-items:flex-end;overflow:hidden;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}
+.settings-sheet{height:min(92dvh,calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 8px));max-height:none;min-height:0;flex:0 1 auto;display:flex;flex-direction:column;overflow:hidden}
+.sheet-header{flex:0 0 auto}
+.sheet-body{display:block;flex:1 1 0%;height:0;min-height:0;max-height:none;overflow-y:scroll!important;overflow-x:hidden!important;overscroll-behavior-y:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y;padding:18px 20px calc(30px + env(safe-area-inset-bottom));}
+.settings-accordion{flex:0 0 auto;margin-bottom:12px}
+@supports not (height:100dvh){.settings-sheet{height:88vh}}
 </style>
 </head>
 <body>
@@ -166,17 +174,6 @@ html,body{width:100%;height:100%;height:100dvh;min-height:0;overflow:hidden}
 <div class="settings-backdrop" id="settingsBackdrop"><div class="settings-sheet" role="dialog" aria-modal="true" aria-label="الإعدادات">
 <div class="sheet-header"><h3 class="sheet-title">الإعدادات</h3><button class="icon-btn" id="closeSettingsBtn">✕</button></div>
 <div class="sheet-body">
-<div class="settings-accordion">
-<button class="settings-accordion-trigger" type="button" data-panel="palettePanel" aria-expanded="false"><span>تغيير لون التطبيق</span><span class="accordion-chevron">⌄</span></button>
-<div class="settings-accordion-panel" id="palettePanel" hidden><div class="palette-grid" id="paletteGrid"></div></div>
-</div>
-<div class="settings-accordion">
-<button class="settings-accordion-trigger" type="button" data-panel="fontPanel" aria-expanded="false"><span>تغيير الخط</span><span class="accordion-chevron">⌄</span></button>
-<div class="settings-accordion-panel" id="fontPanel" hidden><div class="font-choices">
-<button class="font-btn active" data-font="'Noto Naskh Arabic', serif" data-font-name="خط النسخ">خط النسخ</button><button class="font-btn" data-font="'Reem Kufi', sans-serif" data-font-name="ريم كوفي">ريم كوفي</button><button class="font-btn" data-font="'Aref Ruqaa', serif" data-font-name="خط الرقعة">خط الرقعة</button>
-</div></div>
-</div>
-<div class="settings-accordion"><button class="settings-accordion-trigger" type="button" data-panel="fontSizePanel" aria-expanded="false"><span>حجم الخط</span><span class="accordion-chevron">⌄</span></button><div class="settings-accordion-panel" id="fontSizePanel" hidden><div><p class="setting-group-title">حجم الخط</p><div class="size-controls"><button class="size-btn" id="fontDecreaseBtn">−</button><span id="fontSizeValue">22 px</span><button class="size-btn" id="fontIncreaseBtn">＋</button></div></div></div></div>
 <div class="settings-accordion"><button class="settings-accordion-trigger" type="button" data-panel="audioPanel" aria-expanded="false"><span>تحميل الصوت والقراء</span><span class="accordion-chevron">⌄</span></button><div class="settings-accordion-panel" id="audioPanel" hidden><div><p class="setting-group-title">القارئ والتمرير التلقائي</p>
 <select class="qari-select" id="qariSelect"><option value="الشيخ شبر معله">القارئ: الشيخ شبر معله</option><option value="الحاج باسم الكربلائي">القارئ: الحاج باسم الكربلائي</option><option value="أبا ذر الحلواجي">القارئ: أبا ذر الحلواجي</option></select>
 <div class="reader-downloads" aria-label="قائمة القراء">
@@ -188,15 +185,32 @@ html,body{width:100%;height:100%;height:100dvh;min-height:0;overflow:hidden}
 <p class="settings-hint">القائمة قابلة لإضافة قرّاء آخرين مستقبلاً. أزرار التحميل تفتح صفحة الملف لدى المصدر الخارجي.</p>
 <div class="toggle-row"><div><div class="toggle-label">التمرير التلقائي</div><div class="toggle-sub">تحريك النص تلقائيًا مع القراءة أو الاستماع</div></div><label class="switch"><input type="checkbox" id="autoScrollToggle" checked><span class="slider-track"></span></label></div>
 <select class="speed-select" id="scrollSpeedSelect"><option value="0.7">سرعة التمرير: هادئة</option><option value="1" selected>سرعة التمرير: متوسطة</option><option value="1.45">سرعة التمرير: سريعة</option></select></div></div></div>
+
+<div class="settings-accordion">
+<button class="settings-accordion-trigger" type="button" data-panel="palettePanel" aria-expanded="false"><span>تغيير لون التطبيق</span><span class="accordion-chevron">⌄</span></button>
+<div class="settings-accordion-panel" id="palettePanel" hidden><div class="palette-grid" id="paletteGrid"></div></div>
+</div>
+
+<div class="settings-accordion">
+<button class="settings-accordion-trigger" type="button" data-panel="fontPanel" aria-expanded="false"><span>تغيير الخط</span><span class="accordion-chevron">⌄</span></button>
+<div class="settings-accordion-panel" id="fontPanel" hidden><div class="font-choices">
+<button class="font-btn active" data-font="'Noto Naskh Arabic', serif" data-font-name="خط النسخ">خط النسخ</button><button class="font-btn" data-font="'Reem Kufi', sans-serif" data-font-name="ريم كوفي">ريم كوفي</button><button class="font-btn" data-font="'Aref Ruqaa', serif" data-font-name="خط الرقعة">خط الرقعة</button>
+</div></div>
+</div>
+
+<div class="settings-accordion"><button class="settings-accordion-trigger" type="button" data-panel="fontSizePanel" aria-expanded="false"><span>حجم الخط</span><span class="accordion-chevron">⌄</span></button><div class="settings-accordion-panel" id="fontSizePanel" hidden><div><p class="setting-group-title">حجم الخط</p><div class="size-controls"><button class="size-btn" id="fontDecreaseBtn">−</button><span id="fontSizeValue">22 px</span><button class="size-btn" id="fontIncreaseBtn">＋</button></div></div></div></div>
+
 <div class="settings-accordion"><button class="settings-accordion-trigger" type="button" data-panel="comfortPanel" aria-expanded="false"><span>راحة القراءة والتفاعل</span><span class="accordion-chevron">⌄</span></button><div class="settings-accordion-panel" id="comfortPanel" hidden><div><p class="setting-group-title">راحة القراءة والتفاعل</p>
 <div class="toggle-row"><div><div class="toggle-label">منع انطفاء الشاشة</div><div class="toggle-sub">إبقاء الشاشة مضاءة أثناء المطالعة والقراءة</div></div><label class="switch"><input type="checkbox" id="keepAwakeToggle" checked><span class="slider-track"></span></label></div>
 <div class="toggle-row"><div><div class="toggle-label">الاهتزاز اللمسي</div><div class="toggle-sub">استجابة لمسية خفيفة عند النقر والتنقل</div></div><label class="switch"><input type="checkbox" id="hapticToggle" checked><span class="slider-track"></span></label></div>
 </div></div></div>
 
+
 <div class="settings-accordion"><button class="settings-accordion-trigger" type="button" data-panel="aboutPanel" aria-expanded="false"><span>حول التطبيق والمحتوى</span><span class="accordion-chevron">⌄</span></button><div class="settings-accordion-panel" id="aboutPanel" hidden><div><p class="setting-group-title">حول التطبيق</p><div class="about-box">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
 أُهْدِي هَذَا الْجُهْدَ إِلَى سَيِّدِي أَمِيرِ الْمُؤْمِنِينَ عَلِيٍّ عَلَيْهِ السَّلَامُ، وَإِلَى كُمَيْلٍ النَّخَعِيِّ الَّذِي خُلِّدَ ذِكْرُهُ بِهَذَا الدُّعَاءِ، وَإِلَى أَرْوَاحِ كُلِّ مَنْ قَضَى نَحْبَهُ عَلَى وِلَايَةِ عَلِيٍّ عَلَيْهِ السَّلَامُ، وَإِلَى كُلِّ مَنْ يَفْتَحُ هَذَا التَّطْبِيقَ، وَإِلَى رُوحِ وَالِدِي الْعَزِيزِ الَّذِي يَبْقَى أَثَرُهُ حَاضِرًا فِي كُلِّ خُطْوَةٍ. لَا تَنْسَوْنَا مِنْ صَالِحِ دُعَائِكُمْ.
 (كامل الكميتي)
-8/12/2026</div></div></div></div>
+8/12/2026</div></div>
+</div></div>
 </div></div>
 </div></div>
 
